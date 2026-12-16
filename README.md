@@ -4,6 +4,10 @@
 
 Start in the project root, the KCH directory in the submission ZIP. The English report is supplied separately. Appendix A identifies the exact submission commit. Kiln.sol is unchanged from the public deployment. One KCH represents one simulated kiln hour and equals ten raw units. No bank, kiln or customer was involved.
 
+[Fixed implementation, tests, evidence and video](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/3bb58a3a820ec5da93aedcd91c4713c4dfad3af8) · [Original deployed source](Kiln.sol)
+
+The submission differs from that implementation commit only in this README and its entry in SHA256SUMS.txt. The repository is private. The ZIP includes the same files and can be tested without GitHub access. To check the extracted files before running the tests, use `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux.
+
 ## Reproduce without a wallet
 
 Use Node.js 24 with npm on a fresh copy. Tested with Node 24.22.3 and npm 11.6.2 on macOS arm64. Package installation requires registry access or a populated cache. The tests themselves use no internet connection, wallet, RPC credentials or AI account.
