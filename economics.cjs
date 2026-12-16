@@ -22,3 +22,22 @@ A.deepEqual(scenarios.map(s=>s.breakEvenCycles),[8,9])
 const surplus=[[100,100,0],[100,90,0],[100,98,2],[80,100,0]].map(([fee,prob,gas])=>fee*prob-price*cycle-gas*100)
 A.deepEqual(surplus,[400,-600,0,-1600])
 console.log('Illustrative economics, pence:',JSON.stringify({solo,pooled,scenarios,surplus}))
+
+// A full refund after all eight hours have been worked costs the whole sale price.
+// The buyer's fee goes to a third party. The extra ledger cost is outside fixed costs.
+const ledger=3000, cycles=pooled, paid=price*cycle, saleTotal=cycles*paid
+const heavy=scenarios[1], sunk=overhead+cycles*(labour+heavy.energyPence)
+const profit=(successes,extra)=>successes*paid-sunk-extra
+A.deepEqual([profit(10,0),profit(10,ledger),profit(9,ledger)],[3950,950,-8650])
+const required=(sunk+ledger)/saleTotal
+A.equal(Math.round(required*10000),9901)
+A.ok(profit(9.9,ledger)<0 && profit(9.902,ledger)>0)
+const fee=200, outside=10000
+const buyerSaving=(9*outside+paid)/10-paid-fee
+A.equal(buyerSaving,160)
+console.log('KCH | 75% power | ten attempted cycles | full refund on late failure')
+console.log('Ten delivered, before ledger: GBP '+(profit(10,0)/100).toFixed(2))
+console.log('Ten delivered, after ledger:  GBP '+(profit(10,ledger)/100).toFixed(2))
+console.log('Nine delivered, after ledger: GBP '+(profit(9,ledger)/100).toFixed(2))
+console.log('At 90% delivery, expected saving per buyer: GBP '+(buyerSaving/100).toFixed(2))
+console.log('Expected supplier break-even: '+(sunk+ledger)/100+' / '+saleTotal/100+' = '+(100*required).toFixed(2)+'% (rounded).')

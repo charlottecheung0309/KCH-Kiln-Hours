@@ -1,0 +1,41 @@
+{
+  "scope": "Isolated Ganache branch, simulated payments and approvals, quantities in tenths except hours and GBP. Second issue is an unmined simulation.",
+  "orders": [
+    {
+      "id": "QUEUE-16",
+      "paidGBP": 192,
+      "hours": 16,
+      "rate": 12,
+      "asOf": 1797336607,
+      "simulated": true
+    },
+    {
+      "id": "QUEUE-8",
+      "paidGBP": 96,
+      "hours": 8,
+      "rate": 12,
+      "asOf": 1797336607,
+      "simulated": true
+    }
+  ],
+  "consents": [
+    {
+      "intent": "0x13a0026a2537fc6f85c7ffa94f4f8fa0bc46af3aec2b905fc914681892393544",
+      "transaction": "0x84681d77f5c6c23ff1e0570aabed76ca2d5a70706ec31284683749882783dc33"
+    },
+    {
+      "intent": "0x673e3ba001bbea76cb4d23095d9831e08a8cc92f4b6cea7fe33884ecbc9a2588",
+      "transaction": "0x19a1e882708b42ede2046c674153b5c7854b0307419a320710df6013b0c60ba0"
+    }
+  ],
+  "firstIssue": "0x382c7e46596f9778c72cbcf49e86fcb377a93cafa9ccd378b5d1572fa32f87c2",
+  "openingFree": 20,
+  "remainingFree": 4,
+  "second": {
+    "expected": "capacity",
+    "observed": "capacity",
+    "approvalStillSet": true,
+    "requestUsed": false,
+    "unallocatedGBP": 96
+  }
+}

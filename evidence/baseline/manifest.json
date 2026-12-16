@@ -20,7 +20,7 @@
     },
     "instruction.md": {
       "blob": "75dde7d2f1be788d6e93977ea9854bb6611d8eb7",
-      "includedAs": "evidence/baseline/instruction.md.txt"
+      "includedAs": "evidence/issuance/original-instruction.md"
     },
     "check.cjs": {
       "blob": "ccb1a36a12c64429f96753d9596c749b225ee2b0",
@@ -68,7 +68,7 @@
     },
     "evidence/issuance/Kiln.sol": {
       "blob": "71c1cfee744bcf9385eb71ec00f8f40ce6a6be57",
-      "includedAs": "evidence/issuance/Kiln.sol"
+      "includedAs": "Kiln.sol"
     },
     "evidence/distribution/receipt-queries.json": {
       "blob": "bd0c70d7b807dc264bf8cfb9ee12de9a6bba760d",

@@ -5,6 +5,18 @@ const abi=new E.Interface(require('./artifact.json').abi)
 const rows=require('./evidence/independent/transactions.json')
 const all=require('./evidence/independent/network.json').find(r=>r.id===6).result
 const batches=require('./evidence/independent/state-call-parameters.json')
+// Distinct request blocks can return byte-identical results. Keep every block's request.
+const pages=require('./evidence/independent/state-index.json')
+A.deepEqual(Object.keys(pages),Object.keys(batches))
+const response=block=>require('./evidence/independent/'+pages[block])
+for(const [block,entry] of Object.entries(batches)){
+ for(const [method,params] of entry.params){
+  A.equal(method,'eth_call');A.equal(Number(params[1]),Number(block))
+ }
+ A.equal(response(block).length,entry.params.length)
+}
+A.deepEqual(response(12346196),response(12346170))
+A.deepEqual(response(12349634),response(12349462))
 const calc=new Map(), addresses=batches[12349462].actions.slice(4,8).map(a=>E.getAddress(a[1]))
 A.equal(new Set(addresses).size,4)
 let minted=0n,consumed=0n
@@ -24,7 +36,7 @@ for(const [i,t] of rows.entries()){
  const balances=addresses.map(a=>calc.get(a)||0n)
  const amounts=[...balances,minted-consumed,consumed,1000n-minted]
  if(i>0){
-   const batch=require('./evidence/independent/state'+t.block+'.json')
+   const batch=response(t.block)
    const result=id=>BigInt(batch.find(r=>r.id===id).result)
    A.deepEqual([5,6,7,8,1,2].map(result),amounts.slice(0,6))
  }
