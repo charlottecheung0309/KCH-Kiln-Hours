@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-16T14:32:01.014+00:00",
+  "argv": [
+    "node",
+    "analyst.cjs",
+    "hold",
+    "R2-INSPECTION",
+    "Obtain the engineer's signed temperature test and registrar release of both firings."
+  ],
+  "command": "node analyst.cjs hold R2-INSPECTION 'Obtain the engineer'\"'\"'s signed temperature test and registrar release of both firings.'",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-16T14:32:01.293+00:00",
+  "terminalChunks": [
+    [
+      0.2731,
+      "o",
+      "HOLD | R2-INSPECTION | no issue proposed\r\n"
+    ],
+    [
+      0.2732,
+      "o",
+      "Obtain the engineer's signed temperature test and registrar release of both firings.\r\nEvidence 0xced60da3d23f3902a5ffc798093403923e4170990afdd95d5ab3e34e4853e6d0\r\n"
+    ],
+    [
+      0.2732,
+      "o",
+      "No signing or transaction. Headroom stays at 20 KCH.\r\n"
+    ]
+  ]
+}

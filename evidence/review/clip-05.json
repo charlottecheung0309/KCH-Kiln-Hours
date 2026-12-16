@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-16T14:32:19.138+00:00",
+  "argv": [
+    "node",
+    "analyst.cjs",
+    "reconcile"
+  ],
+  "command": "node analyst.cjs reconcile",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-16T14:32:19.257+00:00",
+  "terminalChunks": [
+    [
+      0.1123,
+      "o",
+      "Sepolia archive  |  8 receipts agree, 8 KCH events, exact deployed input\r\n"
+    ],
+    [
+      0.1125,
+      "o",
+      "12,346,170  |  issue simulation rejected: approval\r\n12,346,196  |  separate mined failure: inner call out of gas\r\n12,346,243  |  manager approval, zero supply, issue simulation succeeds\r\n12,346,291  |  800 units minted, approval spent, repeat rejected: request\r\nApproved intent 0x873ded21626a4a362e46a9e3f1487da72b9953a71ef15b352dc808266f9a20b1\r\n"
+    ],
+    [
+      0.115,
+      "o",
+      "Snapshot verified: 4 holders, 75 KCH outstanding, 5 KCH redeemed.\r\n"
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-16T14:32:05.021+00:00",
+  "argv": [
+    "node",
+    "analyst.cjs",
+    "propose",
+    "COOP-1216",
+    "800"
+  ],
+  "command": "node analyst.cjs propose COOP-1216 800",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-16T14:32:05.121+00:00",
+  "terminalChunks": [
+    [
+      0.0965,
+      "o",
+      "PROPOSAL | COOP-1216 | 800 units | 80 KCH\r\n"
+    ],
+    [
+      0.0966,
+      "o",
+      "Sepolia 11155111 | issue | 0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1\r\n"
+    ],
+    [
+      0.0966,
+      "o",
+      "Recipient 0x39cC547E98fC5542449960961DA6b9bb27C34085\r\n"
+    ],
+    [
+      0.0966,
+      "o",
+      "Dated 1797379980\r\n"
+    ],
+    [
+      0.0966,
+      "o",
+      "Request  0xbc4fd98d25238e350a7b184bd101870643bc274bf82abd75f9a14478b1dbb5e5\r\nEvidence 0x9ff433c0f623044cd20054b6459368687c396b21b98eaf3bf1e2956864034226\r\n"
+    ],
+    [
+      0.0967,
+      "o",
+      "Intent   0x873ded21626a4a362e46a9e3f1487da72b9953a71ef15b352dc808266f9a20b1\r\nExact match to archived proposal. Historical review only.\r\nSTOP | manager consent required. No signing or transaction.\r\n"
+    ]
+  ]
+}

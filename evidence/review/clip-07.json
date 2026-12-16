@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-16T14:34:39.631+00:00",
+  "argv": [
+    "node",
+    "booking.cjs"
+  ],
+  "command": "node booking.cjs",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-16T14:34:39.720+00:00",
+  "terminalChunks": [
+    [
+      0.0845,
+      "o",
+      "Sepolia Booked event matched: slot-01 | 5 KCH burned by manager\r\n"
+    ],
+    [
+      0.0847,
+      "o",
+      "Illustrative registrar record: K1-2027-Q1 | PARTIAL_CREDIT\r\nProvisional start 2027-01-12T08:00:00Z | no calendar acceptance\r\n5 h converted + 3 h still needed = 8 h cycle. No firing evidenced.\r\nBefore booking: 8 whole cycles separately, 10 if fully pooled.\r\n"
+    ]
+  ]
+}

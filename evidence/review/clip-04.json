@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-16T14:32:08.378+00:00",
+  "argv": [
+    "node",
+    "analyst.cjs",
+    "reconcile"
+  ],
+  "command": "node analyst.cjs reconcile",
+  "exitCode": 1,
+  "finishedUTC": "2026-12-16T14:32:08.461+00:00",
+  "terminalChunks": [
+    [
+      0.0802,
+      "o",
+      "<scratch>/revision/KCH/approval.cjs:5\r\nconst q=require('./analyst.cjs').proposal('COOP-1216',800)\r\n                                 ^\r\n\r\nTypeError: require(...).proposal is not a function\r\n    at Object.<anonymous> (<scratch>/revision/KCH/approval.cjs:5:34)\r\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at cli (<scratch>/revision/KCH/analyst.cjs:87:24)\r\n    at Object.<anonymous> (<scratch>/revision/KCH/analyst.cjs:90:27)\r\n"
+    ],
+    [
+      0.0803,
+      "o",
+      "\r\nNode.js v24.22.3\r\n"
+    ]
+  ]
+}

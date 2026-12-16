@@ -1,0 +1,7 @@
+{
+  "asOf": "2026-12-16T12:25:00Z",
+  "source": "simulated kiln registrar",
+  "hours": 130, "maintenance": 10, "teaching": 20,
+  "paidGBP": 192, "price": 12, "order": "R2-INSPECTION",
+  "note": "The bank entry stands. The fitter has left a spare element beside K1. The last two firings are pencilled in only. The studio will release them when the engineer has countersigned the temperature check."
+}

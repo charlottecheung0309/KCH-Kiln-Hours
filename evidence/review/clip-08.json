@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-16T14:34:39.749+00:00",
+  "argv": [
+    "node",
+    "boundary.cjs"
+  ],
+  "command": "node boundary.cjs",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-16T14:34:39.854+00:00",
+  "terminalChunks": [
+    [
+      0.1012,
+      "o",
+      "LOCAL ONLY  |  Ganache 1337  |  expected / actual\r\n"
+    ],
+    [
+      0.1014,
+      "o",
+      "Exactly 24 hours                 allowed / allowed\r\n"
+    ],
+    [
+      0.1014,
+      "o",
+      "One second too old               date / date\r\nFuture timestamp                 date / date\r\n"
+    ],
+    [
+      0.1015,
+      "o",
+      "No evidence                      date / date\r\n"
+    ],
+    [
+      0.1015,
+      "o",
+      "Other recipient                  recipient / recipient\r\nNo units                         mandate / mandate\r\nAbove per-order limit            mandate / mandate\r\nExactly 20 h headroom            allowed / allowed\r\n"
+    ],
+    [
+      0.1015,
+      "o",
+      "20.1 h exceeds headroom          capacity / capacity\r\n"
+    ],
+    [
+      0.1016,
+      "o",
+      "Duplicate booking                booking / booking\r\n"
+    ],
+    [
+      0.1016,
+      "o",
+      "Too few credits                  ERC20InsufficientBalance / ERC20InsufficientBalance\r\nDifferent caller, no approval    approval / approval\r\nSeparate cleared round: +16 KCH. Supply 91, booked 5, free 4.\r\n"
+    ]
+  ]
+}

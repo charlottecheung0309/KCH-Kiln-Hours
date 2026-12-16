@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-16T14:34:39.198+00:00",
+  "argv": [
+    "node",
+    "ledger.cjs"
+  ],
+  "command": "node ledger.cjs",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-16T14:34:39.600+00:00",
+  "terminalChunks": [
+    [
+      0.3847,
+      "o",
+      "Sepolia | historical reads in KCH | M = manager\r\n"
+    ],
+    [
+      0.385,
+      "o",
+      "Block       Action               M    B    C    D  Supply  Burned  Free\r\n"
+    ],
+    [
+      0.385,
+      "o",
+      "12346148    Deployment           0    0    0    0       0       0   100\r\n"
+    ],
+    [
+      0.3862,
+      "o",
+      "12346196    Approval attempt     0    0    0    0       0       0   100\r\n"
+    ],
+    [
+      0.3891,
+      "o",
+      "12346243    Approval granted     0    0    0    0       0       0   100\r\n"
+    ],
+    [
+      0.3913,
+      "o",
+      "12346291    Issue               80    0    0    0      80       0    20\r\n"
+    ],
+    [
+      0.3933,
+      "o",
+      "12349427    Transfer to B       55   25    0    0      80       0    20\r\n"
+    ],
+    [
+      0.3939,
+      "o",
+      "12349437    Transfer to C       35   25   20    0      80       0    20\r\n"
+    ],
+    [
+      0.3945,
+      "o",
+      "12349446    Transfer to D       20   25   20   15      80       0    20\r\n"
+    ],
+    [
+      0.3952,
+      "o",
+      "12349462    Book and burn       15   25   20   15      75       5    20\r\n"
+    ],
+    [
+      0.3952,
+      "o",
+      "Event reconstruction matches fixed-block calls after each action.\r\n"
+    ]
+  ]
+}

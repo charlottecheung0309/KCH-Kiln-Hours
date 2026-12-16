@@ -1,0 +1,16 @@
+{
+  "status": "PARTIAL_CREDIT",
+  "simulated": true,
+  "addedAfterPublicRun": true,
+  "pool": "K1-2027-Q1",
+  "operator": "fictional studio registrar",
+  "holderGroup": "manager group",
+  "booking": "slot-01",
+  "programme": "standard glaze, 8 billable hours",
+  "programmeUnits": 80,
+  "convertedUnits": 50,
+  "provisionalWindowUTC": ["2027-01-12T08:00:00Z", "2027-01-12T16:00:00Z"],
+  "acceptance": false,
+  "delivered": false,
+  "remedy": "Carry the part-credit forward or arrange replacement service. If the operator cannot perform, refund the undelivered claim under the proposed terms."
+}

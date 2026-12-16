@@ -47,6 +47,8 @@ async function run(){
  await tx('book',c.book(E.id('slot-01'),50));await state('final')
  await reject('resell spent time','capacity',()=>c.check(E.id('new'),a[0],250,time,args[4]))
  assert.deepEqual(r.states.final.balances,[150,250,200,150])
- save(r);console.log('local.json written');await g.disconnect()
+ save(r);console.log('local.json written');
+ if(process.argv.includes('--extended')) await require('./boundary.cjs')(c,p,a,other)
+ await g.disconnect()
 }
 run().catch(e=>{console.error(e);process.exit(1)})

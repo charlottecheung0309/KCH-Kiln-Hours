@@ -1,0 +1,8 @@
+{
+  "asOf":"2026-12-15T12:10:00Z",
+  "source":"simulated kiln registrar",
+  "hours":130,"maintenance":10,"teaching":20,
+  "paidGBP":192,"price":12,
+  "order":"LOCAL-R2-CLEARED",
+  "note":"Separate Ganache scenario only. Simulated sign-off received for two complete cycles, and GBP 192 cleared."
+}

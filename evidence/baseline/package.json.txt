@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@openzeppelin/contracts": "5.2.0",
+    "ethers": "6.15.0",
+    "ganache": "7.9.2",
+    "solc": "0.8.28"
+  },
+  "scripts": {
+    "test": "node build.cjs && node run.cjs propose 800 && node check.cjs && node verify.cjs"
+  }
+}

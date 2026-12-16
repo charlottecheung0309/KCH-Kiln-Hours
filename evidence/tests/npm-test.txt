@@ -1,0 +1,57 @@
+Node 24.22.3 and npm 11.6.2. Exit 0. Temporary working directory redacted.
+
+> test
+> node build.cjs && node run.cjs propose 800 --extended && node check.cjs && node approval.cjs && node verify.cjs && node ledger.cjs && node booking.cjs && node test-review.cjs && node economics.cjs && node baseline.cjs
+
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_darwin_arm64_137.node'
+Require stack:
+- <project>/node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- <project>/node_modules/ganache/dist/node/core.js
+- <project>/run.cjs
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+local.json written
+Local boundary checks: 12 passed. Cleared alternate round: +16 KCH.
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_darwin_arm64_137.node'
+Require stack:
+- <project>/node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- <project>/node_modules/ganache/dist/node/core.js
+- <project>/check.cjs
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+Mock wallet: seven local receipts and four balances checked.
+Sepolia archive  |  8 receipts agree, 8 KCH events, exact deployed input
+12,346,170  |  issue simulation rejected: approval
+12,346,196  |  separate mined failure: inner call out of gas
+12,346,243  |  manager approval, zero supply, issue simulation succeeds
+12,346,291  |  800 units minted, approval spent, repeat rejected: request
+Approved intent 0x873ded21626a4a362e46a9e3f1487da72b9953a71ef15b352dc808266f9a20b1
+Snapshot verified: 4 holders, 75 KCH outstanding, 5 KCH redeemed.
+Sepolia | historical reads in KCH | M = manager
+Block       Action               M    B    C    D  Supply  Burned  Free
+12346148    Deployment           0    0    0    0       0       0   100
+12346196    Approval attempt     0    0    0    0       0       0   100
+12346243    Approval granted     0    0    0    0       0       0   100
+12346291    Issue               80    0    0    0      80       0    20
+12349427    Transfer to B       55   25    0    0      80       0    20
+12349437    Transfer to C       35   25   20    0      80       0    20
+12349446    Transfer to D       20   25   20   15      80       0    20
+12349462    Book and burn       15   25   20   15      75       5    20
+Event reconstruction matches fixed-block calls after each action.
+Sepolia Booked event matched: slot-01 | 5 KCH burned by manager
+Illustrative registrar record: K1-2027-Q1 | PARTIAL_CREDIT
+Provisional start 2027-01-12T08:00:00Z | no calendar acceptance
+5 h converted + 3 h still needed = 8 h cycle. No firing evidenced.
+Before booking: 8 whole cycles separately, 10 if fully pooled.
+Four successful recorded tool outputs reproduced. The agent decision is held fixed.
+Round two is numerically eligible for 160 units. The analyst withheld it.
+Illustrative economics, pence: {"solo":8,"pooled":10,"scenarios":[{"duty":0.5,"kWh":60,"energyPence":1470,"contributionPence":4130,"breakEvenCycles":8,"profitTenCyclesPence":11300,"profitEightCyclesPence":3040},{"duty":0.75,"kWh":90,"energyPence":2205,"contributionPence":3395,"breakEvenCycles":9,"profitTenCyclesPence":3950,"profitEightCyclesPence":-2840}],"surplus":[400,-600,0,-1600]}
+Baseline: 34 Git blobs checked against saved IDs for b964ca612cef18cd0ec00db93dd796439cf70ba8

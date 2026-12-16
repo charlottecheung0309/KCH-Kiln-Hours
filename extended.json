@@ -1,0 +1,188 @@
+{
+  "scope": "Separate extension of in-memory Ganache 1337. Simulated consent. Raw tenths.",
+  "before": {
+    "supply": 750,
+    "booked": 50,
+    "balances": [
+      150,
+      250,
+      200,
+      150
+    ]
+  },
+  "now": 1797336607,
+  "tests": [
+    {
+      "label": "Exactly 24 hours",
+      "expected": "allowed",
+      "observed": "allowed",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "One second too old",
+      "expected": "date",
+      "observed": "date",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "Future timestamp",
+      "expected": "date",
+      "observed": "date",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "No evidence",
+      "expected": "date",
+      "observed": "date",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "Other recipient",
+      "expected": "recipient",
+      "observed": "recipient",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "No units",
+      "expected": "mandate",
+      "observed": "mandate",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "Above per-order limit",
+      "expected": "mandate",
+      "observed": "mandate",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "Exactly 20 h headroom",
+      "expected": "allowed",
+      "observed": "allowed",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "20.1 h exceeds headroom",
+      "expected": "capacity",
+      "observed": "capacity",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "Duplicate booking",
+      "expected": "booking",
+      "observed": "booking",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "Too few credits",
+      "expected": "ERC20InsufficientBalance",
+      "observed": "ERC20InsufficientBalance",
+      "accountingUnchanged": true
+    },
+    {
+      "label": "Different caller, no approval",
+      "expected": "approval",
+      "observed": "approval",
+      "accountingUnchanged": true
+    }
+  ],
+  "args": [
+    "0xd46e085b98a3e8a34d58c17c64b357068801b9b1c9c3964e9f346d66b71b29c8",
+    "0x90f8bf6a479f320ead074411a4b0e7944ea8c9c1",
+    160,
+    1797336600,
+    "0x0f8170a47353c4486060c7c470180940653b25d6f7e29cc401bcc24a94d82b5e"
+  ],
+  "digest": "0x3c20b35b9a3e83d84fcdbe662ccacfeee3fb6366af0299fc4671cbe00b295527",
+  "approveReceipt": {
+    "_type": "TransactionReceipt",
+    "blockHash": "0x2569f3d55c3f2b892e00df7da926315109c38c2ed7f9ed4cd9feaaad0e19abe6",
+    "blockNumber": 8,
+    "contractAddress": null,
+    "cumulativeGasUsed": "56247",
+    "from": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+    "gasPrice": "443414176",
+    "blobGasUsed": null,
+    "blobGasPrice": null,
+    "gasUsed": "56247",
+    "hash": "0x0106db7e60303306bf485eedce35e0b07b1c84621d9c5e435b8a945e6a60567e",
+    "index": 0,
+    "logs": [
+      {
+        "_type": "log",
+        "address": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+        "blockHash": "0x2569f3d55c3f2b892e00df7da926315109c38c2ed7f9ed4cd9feaaad0e19abe6",
+        "blockNumber": 8,
+        "data": "0x3c20b35b9a3e83d84fcdbe662ccacfeee3fb6366af0299fc4671cbe00b295527",
+        "index": 0,
+        "topics": [
+          "0x9ae549846e4f59f3cbe53d35884db98b63632ec86e14c23b5b9a28bff726e4a3",
+          "0xd46e085b98a3e8a34d58c17c64b357068801b9b1c9c3964e9f346d66b71b29c8"
+        ],
+        "transactionHash": "0x0106db7e60303306bf485eedce35e0b07b1c84621d9c5e435b8a945e6a60567e",
+        "transactionIndex": 0
+      }
+    ],
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000200000000000000000000000400000000000000000001000000000000000000000000002000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000040",
+    "status": 1,
+    "to": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab"
+  },
+  "issueReceipt": {
+    "_type": "TransactionReceipt",
+    "blockHash": "0x77d17f847f56d464c06a1f06ff3f2b9a034bd9ebcc458ed4fe9cae0c125f8287",
+    "blockNumber": 9,
+    "contractAddress": null,
+    "cumulativeGasUsed": "65673",
+    "from": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+    "gasPrice": "388195245",
+    "blobGasUsed": null,
+    "blobGasPrice": null,
+    "gasUsed": "65673",
+    "hash": "0x59eee6ea8589c3ac5c34122118f36716e085b172284902228f1fd16383fa8043",
+    "index": 0,
+    "logs": [
+      {
+        "_type": "log",
+        "address": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+        "blockHash": "0x77d17f847f56d464c06a1f06ff3f2b9a034bd9ebcc458ed4fe9cae0c125f8287",
+        "blockNumber": 9,
+        "data": "0x00000000000000000000000000000000000000000000000000000000000000a0",
+        "index": 0,
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x00000000000000000000000090f8bf6a479f320ead074411a4b0e7944ea8c9c1"
+        ],
+        "transactionHash": "0x59eee6ea8589c3ac5c34122118f36716e085b172284902228f1fd16383fa8043",
+        "transactionIndex": 0
+      },
+      {
+        "_type": "log",
+        "address": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+        "blockHash": "0x77d17f847f56d464c06a1f06ff3f2b9a034bd9ebcc458ed4fe9cae0c125f8287",
+        "blockNumber": 9,
+        "data": "0x00000000000000000000000090f8bf6a479f320ead074411a4b0e7944ea8c9c100000000000000000000000000000000000000000000000000000000000000a0",
+        "index": 1,
+        "topics": [
+          "0xe9e92d0569112d63a13d3acca4859ad9d4d0d72d5b701be230d57348234a5b1e",
+          "0xd46e085b98a3e8a34d58c17c64b357068801b9b1c9c3964e9f346d66b71b29c8"
+        ],
+        "transactionHash": "0x59eee6ea8589c3ac5c34122118f36716e085b172284902228f1fd16383fa8043",
+        "transactionIndex": 0
+      }
+    ],
+    "logsBloom": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000c0200000000000000000000000000000000000000000201000000000000000000008000000000000000000000000000000000000000000000000020000000000000000000800000000000004000000000010000000000000000000000000000000000000000000000000000000000000100000000000000000000000200000000000000000000000400000000000000000000000000000000002000000000002000000000000000000000000040000000000000020000000000000000000000000000000000000000000000000000000000000080000",
+    "status": 1,
+    "to": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab"
+  },
+  "after": {
+    "supply": 910,
+    "booked": 50,
+    "balances": [
+      310,
+      250,
+      200,
+      150
+    ]
+  },
+  "free": 40
+}

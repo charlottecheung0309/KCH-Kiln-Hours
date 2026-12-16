@@ -6,6 +6,6 @@
     "solc": "0.8.28"
   },
   "scripts": {
-    "test": "node build.cjs && node run.cjs propose 800 && node check.cjs && node verify.cjs"
+    "test": "node build.cjs && node run.cjs propose 800 --extended && node check.cjs && node approval.cjs && node verify.cjs && node ledger.cjs && node booking.cjs && node test-review.cjs && node economics.cjs && node baseline.cjs"
   }
 }

@@ -1,0 +1,83 @@
+{
+  "scope": "Selected public assistant messages and command events from a subsequent supervised Codex review on 16 December 2026. No original wallet interaction is represented.",
+  "editing": "English paragraphs retained from two bilingual public messages. Shell setup and absolute paths omitted. Invocations use the recorded argv with normalised quoting. Temporary path in the failed stack was redacted. IDs and outputs are from the desktop session. This local extract is not a signed attestation.",
+  "events": [
+    {
+      "type": "commandExecution",
+      "id": "exec-3255ad80-400d-43d8-b855-2bff8c45402a",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 119,
+      "output": {
+        "text": "COOP-1216 | 2026-12-16T00:13:00Z | simulated kiln registrar\r\nReview point 2026-12-16T00:16:00Z | block 12346170 | committed 0 h\r\nHours 130 less maintenance 10 and teaching 20\r\nPayment GBP 960 at GBP 12 per hour\r\nKeep teaching slots out of circulation. Member pool has prepaid GBP 960 at GBP 12 per hour. No further orders cleared.\r\n\r\nR2-INSPECTION | 2026-12-16T12:25:00Z | simulated kiln registrar\r\nReview point 2026-12-16T12:30:00Z | block 12349462 | committed 80 h\r\nHours 130 less maintenance 10 and teaching 20\r\nPayment GBP 192 at GBP 12 per hour\r\nThe bank entry stands. The fitter has left a spare element beside K1. The last two firings are pencilled in only. The studio will release them when the engineer has countersigned the temperature check.\r\n\r\nevidence/review/clip-01.json 2026-12-16T14:31:50.654+00:00 exit 0\n",
+        "truncated": false
+      },
+      "invocation": "python3 ../capture.py node analyst.cjs read",
+      "clip": "clip-01.json"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_09b050d90b3bc531016b22a0dbc54c87d29a924c003acf4c58",
+      "text": "**Recorded review decision** — COOP-1216 supports an 800-unit historical proposal. Hold R2-INSPECTION pending the engineer’s sign-off and registrar release. Payment alone cannot make the last two firings available.",
+      "phase": "commentary"
+    },
+    {
+      "type": "commandExecution",
+      "id": "exec-0f7e685b-5a47-4a16-b391-1725447f9e81",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 243,
+      "output": {
+        "text": "HOLD | R2-INSPECTION | no issue proposed\r\nObtain the engineer's signed temperature test and registrar release of both firings.\r\nEvidence 0xced60da3d23f3902a5ffc798093403923e4170990afdd95d5ab3e34e4853e6d0\r\nNo signing or transaction. Headroom stays at 20 KCH.\r\nevidence/review/clip-02.json 2026-12-16T14:32:01.014+00:00 exit 0\n",
+        "truncated": false
+      },
+      "invocation": "python3 ../capture.py node analyst.cjs hold R2-INSPECTION 'Obtain the engineer'\"'\"'s signed temperature test and registrar release of both firings.'",
+      "clip": "clip-02.json"
+    },
+    {
+      "type": "commandExecution",
+      "id": "exec-bc070cd5-b60c-4af3-97d1-db52cf588147",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 13,
+      "output": {
+        "text": "PROPOSAL | COOP-1216 | 800 units | 80 KCH\r\nSepolia 11155111 | issue | 0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1\r\nRecipient 0x39cC547E98fC5542449960961DA6b9bb27C34085\r\nDated 1797379980\r\nRequest  0xbc4fd98d25238e350a7b184bd101870643bc274bf82abd75f9a14478b1dbb5e5\r\nEvidence 0x9ff433c0f623044cd20054b6459368687c396b21b98eaf3bf1e2956864034226\r\nIntent   0x873ded21626a4a362e46a9e3f1487da72b9953a71ef15b352dc808266f9a20b1\r\nExact match to archived proposal. Historical review only.\r\nSTOP | manager consent required. No signing or transaction.\r\nevidence/review/clip-03.json 2026-12-16T14:32:05.021+00:00 exit 0\n",
+        "truncated": false
+      },
+      "invocation": "python3 ../capture.py node analyst.cjs propose COOP-1216 800",
+      "clip": "clip-03.json"
+    },
+    {
+      "type": "commandExecution",
+      "id": "exec-848d63e4-558c-4f94-b7c4-b3d534c87e0a",
+      "status": "failed",
+      "exitCode": 1,
+      "durationMs": 0,
+      "output": {
+        "text": "<scratch>/revision/KCH/approval.cjs:5\r\nconst q=require('./analyst.cjs').proposal('COOP-1216',800)\r\n                                 ^\r\n\r\nTypeError: require(...).proposal is not a function\r\n    at Object.<anonymous> (<scratch>/revision/KCH/approval.cjs:5:34)\r\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\r\n    at require (node:internal/modules/helpers:157:16)\r\n    at cli (<scratch>/revision/KCH/analyst.cjs:87:24)\r\n    at Object.<anonymous> (<scratch>/revision/KCH/analyst.cjs:90:27)\r\n\r\nNode.js v24.22.3\r\nevidence/review/clip-04.json 2026-12-16T14:32:08.378+00:00 exit 1\n",
+        "truncated": false
+      },
+      "invocation": "python3 ../capture.py node analyst.cjs reconcile",
+      "clip": "clip-04.json"
+    },
+    {
+      "type": "commandExecution",
+      "id": "exec-c0022750-d2a8-4bde-90a8-f6218909d433",
+      "status": "completed",
+      "exitCode": 0,
+      "durationMs": 31,
+      "output": {
+        "text": "Sepolia archive  |  8 receipts agree, 8 KCH events, exact deployed input\r\n12,346,170  |  issue simulation rejected: approval\r\n12,346,196  |  separate mined failure: inner call out of gas\r\n12,346,243  |  manager approval, zero supply, issue simulation succeeds\r\n12,346,291  |  800 units minted, approval spent, repeat rejected: request\r\nApproved intent 0x873ded21626a4a362e46a9e3f1487da72b9953a71ef15b352dc808266f9a20b1\r\nSnapshot verified: 4 holders, 75 KCH outstanding, 5 KCH redeemed.\r\nevidence/review/clip-05.json 2026-12-16T14:32:19.138+00:00 exit 0\n",
+        "truncated": false
+      },
+      "invocation": "python3 ../capture.py node analyst.cjs reconcile",
+      "clip": "clip-05.json"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_09b050d90b3bc531016b22a107a5bc87d29880f20bda522819",
+      "text": "**Recorded review outcome** — The archived approval matches the 800-unit proposal. The issue consumed that approval. Four balances total 75 KCH after a 5 KCH burn. R2-INSPECTION remains on hold. No new transaction was signed or sent.",
+      "phase": "commentary"
+    }
+  ]
+}

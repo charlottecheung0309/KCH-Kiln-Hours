@@ -1,0 +1,18 @@
+'use strict'
+const A=require('node:assert/strict'),E=require('ethers')
+const b=require('./scenario/booking.json'),q=require('./evidence/issuance/proposal.json')
+const abi=new E.Interface(require('./artifact.json').abi)
+const receipt=require('./evidence/distribution/receipts.json').find(x=>x.id===3).result
+A.equal(receipt.status,'0x1')
+const event=receipt.logs.filter(l=>E.getAddress(l.address)===q.target).map(l=>abi.parseLog(l)).find(x=>x.name==='Booked')
+A.deepEqual([...event.args],[E.id(b.booking),q.args[1],BigInt(b.convertedUnits)])
+A.equal(Date.parse(b.provisionalWindowUTC[1])-Date.parse(b.provisionalWindowUTC[0]),b.programmeUnits*360000)
+A.ok(b.simulated && b.addedAfterPublicRun && !b.acceptance && !b.delivered)
+A.equal(b.status,'PARTIAL_CREDIT'); A.equal(b.programmeUnits-b.convertedUnits,30)
+const steps=[20,25,20,15],cycles=steps.reduce((a,v)=>a+Math.floor(v/8),0)
+A.equal(cycles,8);A.equal(steps.reduce((a,b)=>a+b,0)/8,10)
+console.log('Sepolia Booked event matched:',b.booking,'| 5 KCH burned by manager')
+console.log('Illustrative registrar record:',b.pool,'|',b.status)
+console.log('Provisional start',b.provisionalWindowUTC[0],'| no calendar acceptance')
+console.log('5 h converted + 3 h still needed = 8 h cycle. No firing evidenced.')
+console.log('Before booking: 8 whole cycles separately, 10 if fully pooled.')

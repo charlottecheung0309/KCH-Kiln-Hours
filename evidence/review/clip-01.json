@@ -1,0 +1,63 @@
+{
+  "utc": "2026-12-16T14:31:50.654+00:00",
+  "argv": [
+    "node",
+    "analyst.cjs",
+    "read"
+  ],
+  "command": "node analyst.cjs read",
+  "exitCode": 0,
+  "finishedUTC": "2026-12-16T14:31:50.780+00:00",
+  "terminalChunks": [
+    [
+      0.12,
+      "o",
+      "COOP-1216 | 2026-12-16T00:13:00Z | simulated kiln registrar\r\n"
+    ],
+    [
+      0.1202,
+      "o",
+      "Review point 2026-12-16T00:16:00Z | block 12346170 | committed 0 h\r\n"
+    ],
+    [
+      0.1202,
+      "o",
+      "Hours 130 less maintenance 10 and teaching 20\r\n"
+    ],
+    [
+      0.1202,
+      "o",
+      "Payment GBP 960 at GBP 12 per hour\r\n"
+    ],
+    [
+      0.1202,
+      "o",
+      "Keep teaching slots out of circulation. Member pool has prepaid GBP 960 at GBP 12 per hour. No further orders cleared.\r\n\r\n"
+    ],
+    [
+      0.1208,
+      "o",
+      "R2-INSPECTION | 2026-12-16T12:25:00Z | simulated kiln registrar\r\n"
+    ],
+    [
+      0.1209,
+      "o",
+      "Review point 2026-12-16T12:30:00Z | block 12349462 | committed 80 h\r\n"
+    ],
+    [
+      0.1209,
+      "o",
+      "Hours 130 less maintenance 10 and teaching 20\r\n"
+    ],
+    [
+      0.121,
+      "o",
+      "Payment GBP 192 at GBP 12 per hour\r\n"
+    ],
+    [
+      0.1212,
+      "o",
+      "The bank entry stands. The fitter has left a spare element beside K1. The last two firings are pencilled in only. The studio will release them when the engineer has countersigned the temperature check.\r\n\r\n"
+    ]
+  ]
+}
