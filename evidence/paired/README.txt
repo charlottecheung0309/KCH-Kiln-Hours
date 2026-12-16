@@ -1,19 +1,36 @@
 PAIRED REVIEW   /   16 DECEMBER 2026   /   UTC
 
 What the recording shows
-Walkthrough.mp4 is a continuous, silent capture of the KCH review console in an isolated, offline Chromium-based browser. It covers 15:29:24.574 to 15:31:31.575 UTC. A browser automation process displayed the current command and stdout while the commands ran, sampled the viewport at two frames per second and piped the frames to FFmpeg. There are no inserted runs or retimed panels. Captions and layout were prepared in advance. The clock is the capture clock. The command bar abbreviates two reasons that are printed in full below it. Rapid commands can finish between frames. The video shows the review console, not the Codex chat, a live RPC endpoint or an original wallet interaction.
+Walkthrough.mp4 is a silent, edited demonstration with 15 chapters. It preserves the entire 127-second console recording in order at its original speed. The inserts add 86 seconds. All timings below refer to the finished video and are rounded to the nearest second.
 
-00:00  Task, inputs and status of evidence
-00:11  Historical consent, gas failure and replay
-00:23  Balance reconstruction from Sepolia events
-00:35  Part-credit and missing service acceptance
-00:46  Read the two alternative records
-01:01  Refer the delivery-only record
-01:12  Prepare one local issue for manager review
-01:25  Local contract and off-chain manager checks
-01:39  Receipt and balance reconciliation
-01:52  Consequences of late refunds
-02:07  End
+00:00  Review question, inputs and evidence limits
+00:11  Blockscout token details and one decimal place
+00:21  Historical consent, gas failure and replay
+00:33  Blockscout issue, three distributions and burn
+00:45  Blockscout holder balances and total supply
+00:57  Rebuild the four balances from Sepolia events
+01:09  Explain part-credit and missing service acceptance
+01:19  Read the two alternative records
+01:35  Codex decision excerpt and related tool calls
+01:52  Refer K1-62 for missing clearance
+02:03  Prepare an unsigned proposal for K1-47
+02:16  Rebuild 800 raw units, then test an addition of 80
+02:29  Simulate approval and test local safeguards
+02:44  Reconcile local receipts and balances
+02:56  Codex reconciliation excerpt
+03:09  Calculate the consequences of late refunds
+03:24  Compare Sepolia with the separate local outcome
+03:33  End
+
+Provenance
+The console ran in an isolated offline Chromium-based browser from 15:29:24.574 to 15:31:31.575 UTC. Browser automation displayed each command and its stdout as it ran, sampled the viewport twice a second and sent the frames to FFmpeg. Captions and layout were prepared in advance. The command bar shortens two reasons printed in full below it. Rapid commands can finish between frames. The console clock and screen-log.json refer to the original capture. The source recording is preserved in private commit 2d8960dfa931e69c25f13cf939a578d560924495 as Walkthrough.mp4, SHA-256 054e3e5519cd58095e4b9bb4247385a3a986284665a589177ba1a3e341e022b9.
+
+Three screenshots from Blockscout on 16 December 2026 show the public register. The captions and highlights are editorial. These are separate from the offline commands. The dated historical checks use the fixed blocks in evidence/independent. Current explorer values and relative times may change.
+https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=index
+https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=token_transfers
+https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=holders
+
+The two Codex excerpts reproduce English passages from the saved session.json messages. Related command times refer to the console log. The message layout, unit guide and closing comparison were added during editing. The film contains no original chat interface or wallet signing footage.
 
 Interpretation
 This was a worked exercise using two deliberately contrasting records. The same assistant helped construct and test the examples and then acted as analyst. No claim of blinding, a measured accuracy rate or model independence is made. The pair has a frozen 15 December simulated clock. The capture on 16 December is a separate event. The model supplied the tool choices and referral reasons. The numerical checks do not interpret the notes. The exercise uses an independently checked field set in a simulated register, not an independent human or authenticated external source. No private wallet was used. No new public action occurred.
