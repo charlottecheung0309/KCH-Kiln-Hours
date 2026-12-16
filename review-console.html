@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KCH | Review console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#152f36;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}main{width:1440px;height:900px;position:relative;overflow:hidden;margin:auto;background:linear-gradient(140deg,#f9f8f3,#f2f5f0)}header,footer,.flex{display:flex;align-items:center;justify-content:space-between}header{height:92px;padding:0 50px;background:#12343c;color:white;border-top:7px solid #db6c42}.mark{display:flex;align-items:center;gap:20px;font-size:22px;font-weight:bold}.icon{background:#ee9668;color:#14333d;padding:10px 12px;border-radius:6px;letter-spacing:2px}.caps{font-size:16px;font-weight:bold;letter-spacing:1.8px}.top{color:#c9e5db}#time{font:20px 'Andale Mono',monospace}section{padding:36px 50px 0}h1{font:normal 47px Georgia,serif;margin:10px 0 12px;letter-spacing:-1px}#tag{color:#087465}#caption{font-size:23px;line-height:1.35;margin:0;min-height:64px;max-width:1310px}.card{background:#fff;border:1px solid #bccfcb;border-radius:12px;height:467px;overflow:hidden;box-shadow:0 3px 10px #122d3110;margin-top:6px}.bar{padding:0 23px;height:55px;background:#dcece6;color:#143b39;border-bottom:1px solid #ccdeda}.cmd{font:bold 18px 'Andale Mono',monospace}#status{color:#095a50}pre{font:21px/1.43 'Andale Mono',monospace;margin:0;white-space:pre-wrap;word-break:break-word;color:#183642;padding:19px 24px}#detail{font-size:17.5px;margin-top:16px;color:#4b6266}.history{display:flex;gap:5px;margin-top:23px}.history b{height:5px;background:#cfdbd8;flex:1}.history .past{background:#047569}.history .on{background:#db6c42}footer{position:absolute;bottom:0;left:50px;right:50px;height:61px;font-size:16px;color:#445d64;border-top:1px solid #cdd9d5}button,label{font:16px Arial;background:#17675e;color:white;border:0;border-radius:4px;padding:7px 14px;margin-left:8px;cursor:pointer}input{display:none}#k{color:#ad4828}#intro{margin:0;display:grid;grid-template-columns:1fr 1fr;height:100%;gap:0}article{padding:42px 36px;height:100%}article+article{background:#e2eeea}h2{font:normal 36px Georgia;margin:14px 0}article p{font-size:23px;line-height:1.38}strong{color:#03685d}small{font-size:17px}.sub{color:#007164;font-weight:bold;font-size:17px;letter-spacing:1.5px}
+</style></head><body><main id="page">
+<header><div class="mark"><span class="icon">KCH</span>Kiln Cooperative Hours</div><div class="caps top" id="mode">OFFLINE EVIDENCE VIEWER</div><span id="time">16 DEC 2026</span></header>
+<section><div class="flex caps"><span id="tag">SUPERVISED CAPACITY REVIEW</span><span id="k">INTRODUCTION</span></div>
+<h1 id="title">Would you release another kiln cycle?</h1>
+<p id="caption">One KCH represents one hour. Eight hours buy a glaze cycle. Follow the historical record, then test two alternative orders with the same price and quantity.</p>
+<div class="card"><div id="intro"><article><div class="sub">01 &nbsp; / &nbsp; SEPOLIA ARCHIVE</div><h2>What actually happened?</h2><p>Match the authorised issue to the receipts. Rebuild four balances and distinguish a token burn from delivery.</p><p><strong>Read-only verification</strong><br>Archived blockchain records<br>Fictional payments and studio</p></article><article><div class="sub">02 &nbsp; / &nbsp; LOCAL EXERCISE</div><h2>Where does judgement enter?</h2><p>Codex reads two notes and chooses tools. A separate test harness checks consent and the resulting state.</p><p><strong>Controlled demonstration</strong><br>Simulated manager on Ganache 1337<br>No live wallet or new Sepolia transaction</p></article></div>
+<div class="bar flex" id="bar" style="display:none"><div id="cmd" class="cmd"></div><div class="caps" id="status"></div></div><pre id="out"></pre></div>
+<div id="detail">Open evidence/paired/log.json below to inspect the recorded commands, arguments and outputs.</div><div class="history" id="track"></div></section>
+<footer><span id="foot">Local viewer &nbsp; / &nbsp; Select a log, then use Previous and Next to step through it.</span><div id="controls"><label>Open JSON<input id="open" type="file" accept=".json"></label><button id="prev">Previous</button><button id="next">Next</button></div><span id="flag" class="caps"></span></footer></main>
+<script>
+const el=id=>document.getElementById(id),put=(id,t)=>el(id).textContent=t
+let data=[],i=0,live=false
+function fit(){const s=Math.min(1,innerWidth/1440,innerHeight/900);el('page').style.zoom=s}
+addEventListener('resize',fit);fit()
+function start(){live=true;el('controls').style.display='none';put('mode','LIVE CONSOLE   /   OFFLINE DEMO');put('flag','NO PUBLIC WRITES');put('foot','Session clock in UTC    /    Commands launched by Codex    /    Tool output shown as received');put('detail','This is a new review of controlled examples. It does not show the original wallet signing.')}
+function paint(r,n){
+ el('intro').style.display='none';el('bar').style.display='flex'
+ put('title',r.title);put('caption',r.caption);put('tag',r.scope);put('k',String(n).padStart(2,'0')+'   /   09')
+ const long=r.argv.length>4&&r.argv[1]==='pair.cjs'
+ put('cmd','$ '+(long?r.argv.slice(0,-1).join(' ')+'  "[reason shown below]"':r.argv.join(' ')))
+ put('status',r.exit===undefined?'RUNNING':'EXIT '+r.exit)
+ put('out',r.stdout||'Reading the selected evidence ...')
+ const o=el('out');o.style.fontSize='21px'
+ for(let size=21;o.scrollHeight>410&&size>=16;size--)o.style.fontSize=(size-1)+'px'
+ put('detail',r.detail);put('time',r.utc.slice(11,19)+' UTC')
+ el('track').replaceChildren();for(let j=1;j<=9;j++){let b=document.createElement('b');b.className=j===n?'on':j<n?'past':'';el('track').appendChild(b)}
+ if(!live)put('foot',r.utc+'   /   Saved stdout. Full arguments and diagnostic output are in the log.')
+}
+el('open').onchange=async e=>{data=JSON.parse(await e.target.files[0].text());i=0;paint(data[i],i+1)}
+el('prev').onclick=()=>{if(i>0){i--;paint(data[i],i+1)}}
+el('next').onclick=()=>{if(i+1<data.length){i++;paint(data[i],i+1)}}
+</script></body></html>

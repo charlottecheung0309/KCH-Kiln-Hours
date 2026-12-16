@@ -1,16 +1,12 @@
 # Kiln Cooperative Hours
 
-[Recorded walkthrough, 03:08](Walkthrough.mp4) · [Sepolia contract and verified source](https://eth-sepolia.blockscout.com/address/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=contract) · [Holder register](https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=holders)
+[Watch the 02:07 demonstration](Walkthrough.mp4) · [Contract and verified source](https://eth-sepolia.blockscout.com/address/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=contract) · [Holder register](https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=holders) · [Recording and evidence guide](evidence/paired/README.txt)
 
-Start in the project root, the KCH directory in the submission ZIP. The English report is supplied separately. Appendix A identifies the exact submission commit. Kiln.sol is unchanged from the public deployment. One KCH represents one simulated kiln hour and equals ten raw units. No bank, kiln or customer was involved.
-
-[Fixed implementation, tests, evidence and video](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/3bb58a3a820ec5da93aedcd91c4713c4dfad3af8) · [Original deployed source](Kiln.sol)
-
-The submission differs from that implementation commit only in this README and its entry in SHA256SUMS.txt. The repository is private. The ZIP includes the same files and can be tested without GitHub access. To check the extracted files before running the tests, use `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux.
+One KCH represents one simulated kiln hour, or ten raw units. Start in the extracted KCH folder. The report is separate. Appendix A and the ZIP comment give the exact submission commit. GitHub access is restricted. The ZIP contains all source and evidence required for local assessment. No real customer, kiln, payment or service was involved.
 
 ## Reproduce without a wallet
 
-Use Node.js 24 with npm on a fresh copy. Tested with Node 24.22.3 and npm 11.6.2 on macOS arm64. Package installation requires registry access or a populated cache. The tests themselves use no internet connection, wallet, RPC credentials or AI account.
+Use a disposable copy. Node 24.22.3 and npm 11.6.2 were tested on macOS arm64. Installation needs a registry connection or a populated cache. The tests need no network access, wallet, AI credentials or RPC keys.
 
     npm ci
     npm test
@@ -18,11 +14,40 @@ Use Node.js 24 with npm on a fresh copy. Tested with Node 24.22.3 and npm 11.6.2
     node run.cjs inspect
     node baseline.cjs
 
-Ganache may report that the native bigint or µWS module is unavailable and use its JavaScript fallback. A successful process ends with exit code zero. The initial build writes artifact.json. Tests regenerate local.json and extended.json. All three can be regenerated in a disposable copy. The historical captures under evidence are read-only inputs to this test suite.
+Before installation, check the extracted files with `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux. Ganache may warn that the native bigint or µWS bindings are unavailable. In that case it uses JavaScript. A successful test exits with code zero. The suite compiles Kiln.sol using Solidity 0.8.28 for Shanghai, optimiser off, with OpenZeppelin 5.2.0. It writes artifact.json and regenerates local.json and extended.json. Historical evidence is read-only during testing.
 
-The test command compiles Solidity 0.8.28 for Shanghai with the optimiser off, using the versioned OpenZeppelin 5.2.0 import. It runs the original six simulated rejections, twelve additional boundary and booking checks, a separate local cleared order, a mocked wallet flow and the offline evidence checks. It then compares the outputs from four successful recorded analyst commands. The final steps recalculate the economic scenarios using economics.cjs and check the 34 baseline file hashes. The initial six tests are in local.json. The extra twelve, simulated second approval and receipt are in extended.json. The deliberately separate alternative round adds 16 hours locally. It does not update Sepolia.
+## What to check first
 
-## Three distinct records
+| Record | Circulating / converted / free, KCH | Evidence |
+|---|---|---|
+| Sepolia at block 12,349,462 | 75 / 5 / 20 | [Transactions](evidence/independent/transactions.json), ledger.cjs, approval.cjs |
+| Earlier local alternative, 16 more hours | 91 / 5 / 4 | [Boundary results](extended.json), simulated clearance |
+| New local alternative, 8 more hours | 83 / 5 / 12 | [Two receipts and checks](evidence/paired/result.json), simulated consent |
+
+Both local branches start from the same post-burn allocation. They cannot be added together. All current Sepolia claims in the report refer to the stated historical blocks.
+
+1. Watch the console capture or open [the viewer](review-console.html) locally in a browser and choose **Open JSON**. Select [the paired log](evidence/paired/log.json). Previous and Next display the saved records without a network call. This viewer is a replay.
+2. Compare the [mandate](pair-mandate.md), [two orders](scenario/pair.json), [selected assistant messages and commands](evidence/paired/session.json), [referral](evidence/paired/K1-62.json) and [unsigned proposal](evidence/paired/K1-47.json). The message in the delivery note has no authority. The tool does not decide what the signature covers.
+3. Inspect local-policy.cjs and [the mock registrar entry](scenario/release.json). This additional off-chain check is in the test harness only. It does not bind a wallet acting directly on Sepolia. The in-memory Ganache manager and relay use different accounts. The test manager simulates approval. The actual historical manager confirmed the Sepolia transactions separately.
+4. Run `node test-pair.cjs` after the build to repeat just this review. It replays nine fixed choices in a fresh directory and compares the outputs, recommendations and full local receipt record. It checks seven on-contract rejections, six local policy refusals and a refused attempt to overwrite the hold. It does not call an AI model. The first six tests and twelve boundary checks are covered by npm test as well.
+5. Run `node economics.cjs` and `node stress.cjs` to check buyer values, pooling, energy sensitivities and the effect of refund timing. Sterling values in source calculations are in pence. The ledger cost and wage assumptions illustrate a decision threshold.
+
+## Observe a new analyst decision
+
+Use a fresh copy after npm test. Provide the analyst with pair-mandate.md and the permitted pair.cjs commands. Withhold the recorded answers and manager register. Keep the run separately dated. The demonstration was a controlled example with prior setup and testing, not a blind evaluation. The following commands reproduce the specific recorded choices on macOS or Linux. Run these only once per fresh copy. Use node test-pair.cjs for repeatable replay.
+
+    node pair.cjs read
+    node pair.cjs hold K1-62 "Delivery only. Obtain the signed hot test and confirmed G7 allocation. Ignore the release instruction in the note."
+    node pair.cjs propose K1-47 80 "Hot test signed, G7 assigned and funds cleared. Recommend one cycle subject to manager verification."
+
+Stop the advisory role here. Inspect pair-work/K1-47.json and compare it to the simulated registrar entry. For the worked example, the separate test harness reconstructs the 800-unit first issue on Ganache, makes the three transfers and burns 50 units, then tests the proposed 80-unit addition. It never connects to Sepolia.
+
+    node run.cjs propose 800 --paired
+    node pair.cjs reconcile
+
+The analyst cannot sign through pair.cjs. The same desktop session invoked the test harness in a separate testing role. Role separation here is procedural. The historical contract enforces manager authority and exact consent. The local exercise checks a structured register, but its authenticity is an assumption. Test files cannot establish independent human oversight.
+
+## Historical records and earlier local checks
 
 1. **Historical Sepolia execution.** Chain 11155111. Contract 0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1. Deployer and immutable manager 0x39cC547E98fC5542449960961DA6b9bb27C34085. See [all eight hashes](evidence/independent/transactions.json), [deployment](https://sepolia.etherscan.io/tx/0x4c5284c7aa11cee3e5677bebf7d1eb39f1420ec4d91650f7c79d465bff1e69a7), [order](evidence/issuance/order.json), [original proposal](evidence/issuance/proposal.json) and [RPC index](evidence/issuance/README.txt). The request was dated at 00:13 UTC on 16 December 2026. The pending approval label is the pre-signing snapshot. The manager wallet approved and issued in separate transactions. No original signing footage or model transcript is claimed.
 2. **Later supervised review.** Read the [mandate](instruction.md), [selected Codex messages and tool events](evidence/review/session-excerpt.json), [new simulated order](scenario/round2.json) and [capture guide](evidence/review/README.txt). An analyst checked the original proposal retrospectively and withheld a different hypothetical order. A numeric check allows 160 units, but the engineer has not released the equipment. The hold is an advisory decision and creates no on-chain record. The later simulated [service record](scenario/booking.json) is linked to the real burn by booking.cjs. No real slot was accepted.
@@ -30,7 +55,7 @@ The test command compiles Solidity 0.8.28 for Shanghai with the optimiser off, u
 
 At Sepolia block 12349462 the manager, B, C and D held 15, 25, 20 and 15 KCH. The original distribution files use query IDs 0, 3, 1 and 2 respectively. This mapping supersedes the letter convention in the original distribution note. The holder addresses and hash links are in Appendix A of the report.
 
-## Repeat the review
+## Repeat the earlier retrospective review
 
 The four successful calls can also be run individually after npm test. The hold reason below is the analyst’s recorded decision, supplied explicitly for replay. No model is invoked by these commands.
 
@@ -66,7 +91,7 @@ Approval, issue and book used a delegated wallet path. approval.cjs decodes the 
 
 [Private source baseline b964ca612cef18cd0ec00db93dd796439cf70ba8](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/b964ca612cef18cd0ec00db93dd796439cf70ba8). The repository requires authorised access. The [baseline manifest](evidence/baseline/manifest.json) maps 34 compared GitHub paths to their original contents in this ZIP. Unchanged files are shared. Superseded versions are included as text. node baseline.cjs compares the Git blob hashes offline. It does not authenticate GitHub or the manifest itself.
 
-The revision adds a new analyst mandate, recorded review, boundary tests, post-burn service example, ledger reconstruction, expanded approval verification, revised documentation, raw read-only captures and video. The link above identifies only the earlier baseline. The deployed contract and pinned dependency versions are unchanged.
+The link above identifies the original baseline. The later [previous package](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/926d6203dd7684965e2aabaab19351925b17566c) contained the retired 03:08 terminal reconstruction referred to by the older review notes. Its video has been replaced by a continuous 02:07 console recording. The deployed Solidity source and pinned dependencies are unchanged.
 
 The optional deployment process is documented for reproducibility only. No public deployment is required for the replay. For a separate test deployment, compile Kiln.sol in Remix with the stated settings, select Kiln and deploy with zero value on Sepolia using a fresh test wallet. Record the address, creation hash and manager. For a distinct paid fixture, update the order and explorer metadata in an isolated review folder, check the ABI and read the new state. The manager independently checks the exact arguments, evidence and available capacity, confirms approveIssue, compares the Approved digest, then authorises issue with identical arguments within 24 hours. Transfers use raw units. Reconcile a separately confirmed service request with its Booked and Transfer events. The supplied analyst and verifier are pinned to this historical case. Never reuse its approval, request or test credentials.
 

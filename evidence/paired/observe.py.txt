@@ -1,0 +1,32 @@
+"""Record process arguments, timing, stdout and exit status for the offline demonstration."""
+import sys, json, subprocess, datetime, pathlib, os, time
+P=pathlib.Path
+descriptions={
+ 'approval.cjs':('SEPOLIA   /   HISTORICAL RECEIPTS','Which approval actually counted?', 'The early simulation lacked permission. The mined failure ran out of gas. A later approval authorised one exact issue and was consumed on use.', 'Wallet confirmations occurred earlier. The verifier reads saved receipts, inputs and logs. No wallet is connected.'),
+ 'ledger.cjs':('SEPOLIA   /   HISTORICAL EVENTS','Follow the four balances', 'One issue, three transfers and one burn left 75 circulating hours. Five more still count against capacity. Only 20 remain available.', 'Amounts in KCH. M is the manager. The reconstruction checks fixed-block responses against Transfer events.'),
+ 'booking.cjs':('SEPOLIA EVENT   /   SIMULATED REGISTRAR','A burn does not fire the kiln', 'The five-hour burn creates part-credit in this service example. It falls three hours short of a whole cycle and still needs studio acceptance.', 'The event is on Sepolia. The proposed service record and provisional date are illustrative.'),
+ 'read':('LOCAL ALTERNATIVES   /   SUPERVISED CODEX','Read the qualification in each note', 'Same payment, same remaining capacity. Check what the engineer signed, whether the slot is confirmed and whether the funds cleared.', 'The review uses a fixed Ganache clock. These are two versions of one order. Neither is a real purchase.'),
+ 'hold':('LOCAL ALTERNATIVES   /   SUPERVISED CODEX','Refer an unresolved order', 'The analyst chooses a tool and supplies a reason. Notes are untrusted data. A referral produces no approval or transaction.', 'A local hold is advisory. The desk refuses a second decision for the same identifier in this run.'),
+ 'propose':('LOCAL ALTERNATIVES   /   SUPERVISED CODEX','Prepare the unsigned instruction', 'The tool verifies the input, whole cycles, available time and amount. The exact request and evidence are bound to a local recipient and method.', 'The analyst has no signing tool. The digest is checked independently by the local contract.'),
+ 'run.cjs':('LOCAL GANACHE   /   SIMULATED MANAGER','Try to change an approved instruction', 'The test harness screens a separate mock register. A simulated manager approves the exact proposal. Another test account relays it once.', 'These are local tests. The saved log includes runtime warnings. Rejected contract calls are simulations.'),
+ 'reconcile':('LOCAL GANACHE   /   SUPERVISED CODEX','Reconcile the manager’s decision', 'Check the approval and issue logs, the change in each balance and the consumed approval. This branch starts from a copy of the original allocation.', 'These two hashes belong to the in-memory test. The separate 16-hour scenario in Appendix B is not added to this one.'),
+ 'stress.cjs':('FINANCIAL TEST   /   ILLUSTRATIVE GBP','When does the cooperative lose money?', 'Compare two missed cycles before and after costs are spent. A refund reserve provides liquidity but cannot restore a lost margin.', 'Ten prepaid cycles. The ledger must save more than 90 minutes at the assumed cost to justify its premium.')
+}
+a=sys.argv[1:];assert a[0]=='node'
+key=a[2] if a[1]=='pair.cjs' else a[1]
+assert key in descriptions and (a[1]=='pair.cjs' or a[1] in ('approval.cjs','ledger.cjs','booking.cjs','run.cjs','stress.cjs'))
+if a[1]=='run.cjs':assert a[2:]==['propose','800','--paired']
+def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds')
+out=P('evidence/paired/log.json');rows=json.loads(out.read_text()) if out.exists() else []
+meta=dict(zip(['scope','title','caption','detail'],descriptions[key]))
+row=dict(utc=utc(),argv=a,**meta)
+def announce():
+ tmp=P('pair-now.tmp');tmp.write_text(json.dumps(dict(event=row,step=len(rows)+1)));tmp.replace('pair-now.json')
+announce()
+p=subprocess.run(a,capture_output=True,text=True,stdin=subprocess.DEVNULL)
+row.update(end=utc(),stdout=p.stdout,stderr=p.stderr.replace(str(P.cwd()),'<project>'),exit=p.returncode)
+announce()
+out.write_text(json.dumps(rows+[row],indent=2,ensure_ascii=False)+'\n')
+print(row['utc'],key,'exit',p.returncode);print(p.stdout)
+if p.returncode:print(row['stderr'])
+sys.exit(p.returncode)

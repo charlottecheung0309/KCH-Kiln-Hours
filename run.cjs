@@ -48,7 +48,8 @@ async function run(){
  await reject('resell spent time','capacity',()=>c.check(E.id('new'),a[0],250,time,args[4]))
  assert.deepEqual(r.states.final.balances,[150,250,200,150])
  save(r);console.log('local.json written');
- if(process.argv.includes('--extended')) await require('./boundary.cjs')(c,p,a,other)
+ if(process.argv.includes('--paired')) await require('./simulate-manager.cjs')(c,p,a,other)
+ else if(process.argv.includes('--extended')) await require('./boundary.cjs')(c,p,a,other)
  await g.disconnect()
 }
 run().catch(e=>{console.error(e);process.exit(1)})

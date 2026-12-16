@@ -1,0 +1,12 @@
+{
+  "scope":"Simulated registrar register for the local manager. Created for this test. Not a real signature.",
+  "slot":"G7",
+  "kiln":"K1",
+  "order":"K1-47",
+  "asOf":"2026-12-15T12:09:00Z",
+  "amountGBP":96,
+  "capacityUnits":80,
+  "operatingTest":true,
+  "exclusiveBooking":true,
+  "bankCleared":true
+}

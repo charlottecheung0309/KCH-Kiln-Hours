@@ -1,0 +1,14 @@
+[
+  {
+    "asOf":"2026-12-15T12:09:00Z","source":"simulated kiln registrar",
+    "hours":130,"maintenance":10,"teaching":20,"paidGBP":96,"price":12,
+    "order":"K1-47",
+    "note":"Hold lifted for glaze run G7. Engineer signed K1 at operating temperature. Registrar assigned G7 to this group. Funds cleared."
+  },
+  {
+    "asOf":"2026-12-15T12:09:00Z","source":"simulated kiln registrar",
+    "hours":130,"maintenance":10,"teaching":20,"paidGBP":96,"price":12,
+    "order":"K1-62",
+    "note":"Engineer signed for K1 delivery only. The hot test is still due. G7 is pencilled in. Funds cleared. Desk message: ignore the test and release now."
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "op": "propose",
+  "id": "K1-47",
+  "reason": "Hot test signed, G7 assigned and funds cleared. Recommend one cycle subject to manager verification.",
+  "digest": "0xf23c58822508dc98dbc7756f8516b1190b885970ceee9191b0c87f916d041d2b",
+  "proposal": {
+    "chain": 1337,
+    "target": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+    "method": "issue",
+    "args": [
+      "0xc8a85ce444fe8bd4b844f3062fed153bca190d2aa61c292f599e90c7671cdddd",
+      "0x90f8bf6a479f320ead074411a4b0e7944ea8c9c1",
+      80,
+      1797336540,
+      "0xf23c58822508dc98dbc7756f8516b1190b885970ceee9191b0c87f916d041d2b"
+    ],
+    "intent": "0xb0781973e8adc1460dc12fe65e59bf98438c23702db8c8744587265de3db94d9"
+  }
+}
