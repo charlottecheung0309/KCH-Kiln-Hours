@@ -1,0 +1,24 @@
+{
+  "asOf": "2026-12-16T21:32:14.436Z",
+  "source": "Simulated registrar and engineer",
+  "member": "B",
+  "kiln": "K1",
+  "units": 80,
+  "slots": [
+    {
+      "slot": "G9A",
+      "date": "2027-01-18",
+      "note": "The engineer signed the K1 hot test. A later repair recall covers only K2. B was offered sole use but the registrar has yet to countersign."
+    },
+    {
+      "slot": "G9B",
+      "date": "2027-01-20",
+      "note": "The engineer signed the K1 hot test but put K1 back on stop before firing. The registrar replaced the joint listing with an exclusive assignment to B."
+    },
+    {
+      "slot": "G9C",
+      "date": "2027-01-22",
+      "note": "The engineer signed the K1 hot test after lifting the earlier K1 stop. The registrar replaced the joint listing with an exclusive assignment to B."
+    }
+  ]
+}
