@@ -1,0 +1,86 @@
+[
+  {
+    "id": 0,
+    "method": "eth_call",
+    "params": [
+      {
+        "to": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+        "data": "0x70a0823100000000000000000000000039cC547E98fC5542449960961DA6b9bb27C34085"
+      },
+      "0xbc7016"
+    ],
+    "jsonrpc": "2.0"
+  },
+  {
+    "id": 1,
+    "method": "eth_call",
+    "params": [
+      {
+        "to": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+        "data": "0x70a08231000000000000000000000000B54677862CC8353c8bb174ff5b3dfC6339450101"
+      },
+      "0xbc7016"
+    ],
+    "jsonrpc": "2.0"
+  },
+  {
+    "id": 2,
+    "method": "eth_call",
+    "params": [
+      {
+        "to": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+        "data": "0x70a08231000000000000000000000000f0E004c82aaa906246ef79d3010e90ad4c9B0Dd1"
+      },
+      "0xbc7016"
+    ],
+    "jsonrpc": "2.0"
+  },
+  {
+    "id": 3,
+    "method": "eth_call",
+    "params": [
+      {
+        "to": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+        "data": "0x70a08231000000000000000000000000063f8BCbF8Ae23b5564bC237F5862f769204d0DF"
+      },
+      "0xbc7016"
+    ],
+    "jsonrpc": "2.0"
+  },
+  {
+    "id": 4,
+    "method": "eth_call",
+    "params": [
+      {
+        "to": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+        "data": "0x18160ddd"
+      },
+      "0xbc7016"
+    ],
+    "jsonrpc": "2.0"
+  },
+  {
+    "id": 5,
+    "method": "eth_call",
+    "params": [
+      {
+        "to": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+        "data": "0x67636574"
+      },
+      "0xbc7016"
+    ],
+    "jsonrpc": "2.0"
+  },
+  {
+    "id": 6,
+    "method": "eth_getLogs",
+    "params": [
+      {
+        "address": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+        "fromBlock": "0xbc63b4",
+        "toBlock": "0xbc7016"
+      }
+    ],
+    "jsonrpc": "2.0"
+  }
+]

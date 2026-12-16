@@ -1,0 +1,83 @@
+<!doctype html><meta charset=utf-8><title>KCH · Sepolia</title>
+<style>body{max-width:900px;margin:5% auto;background:#102e36;color:white;font:17px system-ui}button,input{padding:12px;margin:5px;border:0;border-radius:5px}button{background:#91e1cc;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>Kiln hours / Sepolia only</h1>
+<p>Use a test wallet. Check each request in your wallet. Keep this tab open. Export after each confirmation.</p>
+<button onclick="step('connect')">Connect</button><button onclick="step('deploy')">Deploy once</button>
+<button onclick="step('prepare')">Generate simulated record & review</button>
+<button onclick="step('approve')">Approve 80 h</button><button onclick="step('issue')">Issue 80 h</button>
+<p>Three different consenting test recipients, in order</p>
+<input id=x placeholder="25 hours"><input id=y placeholder="20 hours"><input id=z placeholder="15 hours"><br>
+<button onclick="step('send')">Send next allocation</button><button onclick="step('book')">Book 5 h</button>
+<button onclick="step('inspect')">Inspect</button><button onclick="downloadLog()">Export JSON</button>
+<pre id=msg></pre>
+<script src="node_modules/ethers/dist/ethers.umd.min.js"></script>
+<script>
+const E=ethers,log=JSON.parse(localStorage.kch||'{}'),show=v=>document.querySelector('#msg').textContent=v
+let p,w,c,k
+function must(v){if(!v)throw Error('Check network, account, order, recipient, amount or current state')}
+function persist(){localStorage.kch=JSON.stringify(log,(_,v)=>typeof v==='bigint'?String(v):v,2);show(localStorage.kch)}
+function downloadLog(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.kch]));a.download='sepolia.json';a.click()}
+async function state(){
+ let b={}
+ for(let a of [log.manager,...(log.buyers||[])])b[a]=String(await c.balanceOf(a))
+ return {balances:b,supply:String(await c.totalSupply()),booked:String(await c.consumed())}
+}
+async function step(op){
+ document.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{
+ if(op==='connect'){
+ k=await(await fetch('artifact.json')).json()
+ p=new E.BrowserProvider(window.ethereum);w=await p.getSigner()
+ must(!log.manager||log.manager===w.address)
+ log.manager=w.address
+ if(log.target)c=new E.Contract(log.target,k.abi,w)
+ }
+ must(BigInt(await ethereum.request({method:'eth_chainId'}))===11155111n)
+ must((await p.getSigner()).address===log.manager)
+ log.chain=11155111
+ if(op==='connect'){persist();return}
+ let t
+ if(op==='deploy'){
+ must(!log.target)
+ c=await new E.ContractFactory(k.abi,k.bytecode,w).deploy()
+ log.target=c.target;t=c.deploymentTransaction()
+ }else{
+ must(c.target===log.target && await c.manager()===w.address)
+ log.latest=await state()
+ if(op==='prepare'){
+ must(log.latest.supply==='0')
+ let now=(await p.getBlock('latest')).timestamp
+ log.evidence={simulated:true,dated:now,scheduled:130,maintenance:10,teaching:20,paidGBP:960,priceGBP:12,order:'COOP-1215'}
+ let args=[E.id(log.evidence.order),w.address,800,now,E.id(JSON.stringify(log.evidence))]
+ log.proposal={target:c.target,method:'issue',args,intent:await c.check(...args)}
+ log.before=await state()
+ try{await c.issue.staticCall(...args);throw Error('Already approved')}catch(e){must(e.reason==='approval');log.rejection=e.reason}
+ log.afterReject=await state()
+ }
+ if(['approve','issue'].includes(op)){
+ let q=log.proposal
+ must(q.target===c.target&&q.method==='issue'&&q.args[2]===800&&q.args[4]===E.id(JSON.stringify(log.evidence))&&await c.check(...q.args)===q.intent)
+ if(op==='approve'){must(confirm(JSON.stringify(q)));t=await c.approveIssue(...q.args)}
+ else{must(await c.approved(q.intent));t=await c.issue(...q.args)}
+ }
+ if(op==='send'){
+ if(!log.buyers)log.buyers=['x','y','z'].map(id=>E.getAddress(document.getElementById(id).value.trim()))
+ must(new Set([...log.buyers,w.address,E.ZeroAddress,c.target]).size===6)
+ let i=log.sent||0;must(i<3 && log.latest.balances[w.address]===['800','550','350'][i])
+ must(confirm('Transfer '+[25,20,15][i]+' KCH to '+log.buyers[i]))
+ t=await c.transfer(log.buyers[i],[250,200,150][i])
+ }
+ if(op==='book'){must(log.sent===3&&log.latest.booked==='0');t=await c.book(E.id('slot-01'),50)}
+ }
+ if(t){
+ log.pending=t.hash;persist()
+ let receipt=await t.wait();must(receipt.status===1)
+ if(op==='send')log.sent=(log.sent||0)+1
+ ;(log.history??=[]).push({op,receipt,input:t.data})
+ delete log.pending;persist()
+ log.latest=await state();log.history.at(-1).after=log.latest
+ }
+ log.explorer='https://sepolia.etherscan.io/token/'+c.target+'#balances';persist()
+ }catch(e){show(String(e))}finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+</script>

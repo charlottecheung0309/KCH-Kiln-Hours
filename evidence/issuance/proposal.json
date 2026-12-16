@@ -1,0 +1,23 @@
+{
+  "chain": 11155111,
+  "target": "0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1",
+  "method": "issue",
+  "args": [
+    "0xbc4fd98d25238e350a7b184bd101870643bc274bf82abd75f9a14478b1dbb5e5",
+    "0x39cC547E98fC5542449960961DA6b9bb27C34085",
+    800,
+    1797379980,
+    "0x9ff433c0f623044cd20054b6459368687c396b21b98eaf3bf1e2956864034226"
+  ],
+  "methods": [
+    "manager",
+    "totalSupply",
+    "consumed",
+    "capacity",
+    "check",
+    "issue",
+    "used",
+    "decimals"
+  ],
+  "approval": "pending human wallet decision"
+}

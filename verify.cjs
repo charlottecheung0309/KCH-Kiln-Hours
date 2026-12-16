@@ -1,0 +1,21 @@
+const assert = require('node:assert/strict')
+const E = require('ethers')
+const abi = new E.Interface(require('./artifact.json').abi)
+const {target,args} = require('./evidence/issuance/proposal.json')
+const receipts = require('./evidence/distribution/receipts.json')
+const state = require('./evidence/distribution/state-and-events.json')
+const queries = require('./evidence/distribution/queries.json')
+const values = Array.from({length:6},(_,i)=>Number(BigInt(state.find(r=>r.id===i).result)))
+assert.deepEqual(values,[150,200,150,250,750,50])
+assert.equal(values.slice(0,4).reduce((a,b)=>a+b),values[4])
+assert.equal(values[4]+values[5],args[2])
+const holders = [3,1,2].map(i=>E.getAddress('0x'+queries.find(q=>q.id===i).params[0].data.slice(-40)))
+for (let i=0;i<4;i++) {
+  const receipt = receipts.find(r=>r.id===i).result
+  assert.equal(receipt.status,'0x1')
+  const events = receipt.logs.filter(l=>E.getAddress(l.address)===target).map(l=>abi.parseLog(l))
+  const transfer = events.find(e=>e.name==='Transfer')
+  assert.deepEqual([...transfer.args],[args[1],holders[i]??E.ZeroAddress,[250n,200n,150n,50n][i]])
+  if(i===3) assert.deepEqual([...events.find(e=>e.name==='Booked').args],[E.id('slot-01'),args[1],50n])
+}
+console.log('Snapshot verified: 4 holders, 75 KCH outstanding, 5 KCH redeemed.')
