@@ -2,7 +2,18 @@
 
 [Watch the 03:33 demonstration](Walkthrough.mp4) · [Contract and verified source](https://eth-sepolia.blockscout.com/address/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=contract) · [Holder register](https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=holders) · [Recording and evidence guide](evidence/paired/README.txt)
 
-One KCH represents one simulated kiln hour, or ten raw units. Start in the extracted KCH folder. The report is separate. Appendix A and the ZIP comment give the exact submission commit. GitHub access is restricted. The ZIP contains all source and evidence required for local assessment. No real customer, kiln, payment or service was involved.
+One KCH represents one simulated kiln hour, or ten raw units. The Sepolia transactions are real testnet transactions. The studio, payments and service obligations are illustrative.
+
+## Assessment guide
+
+The report is submitted separately. Appendix A and the submission ZIP comment identify the fixed GitHub commit. The submitted ZIP contains the same 103 files. Start in the extracted KCH folder. To view the film on GitHub, open [Walkthrough.mp4](Walkthrough.mp4) and select **Download raw file** if a preview is unavailable. No account, wallet or AI subscription is needed to review the evidence.
+
+| Check | Start here | What to verify |
+|---|---|---|
+| Public lifecycle | [Contract](Kiln.sol) · [Eight transactions](evidence/independent/transactions.json) · [Receipt checks](approval.cjs) | 80 KCH issued, 5 burned and 75 outstanding at block 12,349,462. |
+| Delegation | [Mandate](pair-mandate.md) · [Two orders](scenario/pair.json) · [Session excerpts](evidence/paired/session.json) | Why Codex referred K1-62 and proposed K1-47 despite equal numerical eligibility. |
+| Local replay | [Tool log](evidence/paired/log.json) · [Controls and receipts](evidence/paired/result.json) | The Ganache exercise simulates consent, tests refusals and reconciles an 8 KCH addition. |
+| Financial assumptions | [Economics](economics.cjs) · [Refund timing](stress.cjs) | Compare buyer values and the effect of refund timing on the cooperative. |
 
 The silent walkthrough includes the full console recording with explanatory inserts. At 00:11, 00:33 and 00:45, compare the Blockscout token, transfer and holder views. At 01:35, read the recorded Codex decision on two orders with the same numerical eligibility. At 02:16, distinguish 800 raw units (80 KCH reconstructed locally) from the 80-unit proposal (8 KCH). At 02:56, compare the reconciliation message with the receipts. The closing chart separates the historical 75 KCH from the local 83 KCH. The two English message excerpts are transcribed from the supervised session. The original wallet confirmations were not filmed.
 
@@ -91,9 +102,9 @@ Approval, issue and book used a delegated wallet path. approval.cjs decodes the 
 
 ## Source history and optional deployment specification
 
-[Private source baseline b964ca612cef18cd0ec00db93dd796439cf70ba8](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/b964ca612cef18cd0ec00db93dd796439cf70ba8). The repository requires authorised access. The [baseline manifest](evidence/baseline/manifest.json) maps 34 compared GitHub paths to their original contents in this ZIP. Unchanged files are shared. Superseded versions are included as text. node baseline.cjs compares the Git blob hashes offline. It does not authenticate GitHub or the manifest itself.
+[Original source baseline b964ca612cef18cd0ec00db93dd796439cf70ba8](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/b964ca612cef18cd0ec00db93dd796439cf70ba8). The [baseline manifest](evidence/baseline/manifest.json) maps 34 compared GitHub paths to their original contents in this ZIP. Unchanged files are shared. Superseded versions are included as text. node baseline.cjs compares the Git blob hashes offline. It does not authenticate GitHub or the manifest itself.
 
-The link above identifies the original baseline. The later [previous package](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/926d6203dd7684965e2aabaab19351925b17566c) contained the retired 03:08 terminal reconstruction referred to by the older review notes. The current walkthrough retains all console footage from commit 2d8960dfa931e69c25f13cf939a578d560924495 and adds evidence and explanations. The recording guide identifies each insert. The deployed Solidity source and pinned dependencies are unchanged.
+An [earlier package](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/926d6203dd7684965e2aabaab19351925b17566c) contained the retired 03:08 terminal reconstruction referred to by the older review notes. The current walkthrough retains all console footage from [the recorded run](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/2d8960dfa931e69c25f13cf939a578d560924495) and adds evidence and explanations. The recording guide identifies each insert. The deployed Solidity source and pinned dependencies are unchanged.
 
 The optional deployment process is documented for reproducibility only. No public deployment is required for the replay. For a separate test deployment, compile Kiln.sol in Remix with the stated settings, select Kiln and deploy with zero value on Sepolia using a fresh test wallet. Record the address, creation hash and manager. For a distinct paid fixture, update the order and explorer metadata in an isolated review folder, check the ABI and read the new state. The manager independently checks the exact arguments, evidence and available capacity, confirms approveIssue, compares the Approved digest, then authorises issue with identical arguments within 24 hours. Transfers use raw units. Reconcile a separately confirmed service request with its Booked and Transfer events. The supplied analyst and verifier are pinned to this historical case. Never reuse its approval, request or test credentials.
 
