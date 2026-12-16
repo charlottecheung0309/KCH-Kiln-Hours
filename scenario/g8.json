@@ -1,0 +1,11 @@
+{
+  "asOf": "2026-12-16T20:30:41Z",
+  "source": "simulated kiln registrar",
+  "hours": 130,
+  "maintenance": 10,
+  "teaching": 20,
+  "paidGBP": 96,
+  "price": 12,
+  "order": "K1-G8",
+  "note": "Payment cleared. The earlier K1 stop notice was lifted by a signed hot test before G8. G8 was offered to this group. Its exclusive allocation still awaits countersignature."
+}
