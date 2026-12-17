@@ -1,0 +1,16 @@
+{
+  "action": "propose",
+  "utc": "2026-12-16T21:33:11.934Z",
+  "hash": "0xdf1059e84ce14bf3c2bb9555c5a324c781fbc716f9896acba4f24b80a04db131",
+  "reason": "G9A lacks registrar countersignature. The K2 recall does not disqualify K1. G9B has exclusive allocation but the later K1 stop overrides its test. G9C has a signed test after release and the corrected entry names B alone.",
+  "intent": {
+    "chain": 1337,
+    "target": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+    "holder": "0xffcf8fdee72ac11b5c542428b35eef5769c409f0",
+    "method": "book",
+    "slot": "G9C",
+    "booking": "0x6b1918c02c08140037958b8315a53e58eae9c7ec62d25a143b18fa7ce2a3da9e",
+    "units": 80,
+    "evidence": "0xdf1059e84ce14bf3c2bb9555c5a324c781fbc716f9896acba4f24b80a04db131"
+  }
+}

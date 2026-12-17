@@ -1,32 +1,30 @@
 WALKTHROUGH GUIDE   /   16 DECEMBER 2026   /   UTC
 
 What the recording shows
-Walkthrough.mp4 is a silent, edited demonstration with 21 chapters. It preserves the entire 127-second console recording in order at its original speed. The inserts add 164 seconds. All timings below refer to the finished video and are rounded to the nearest second.
+Walkthrough.mp4 is a silent 04:56 demonstration with 21 chapters. The complete 127-second G7 console recording runs at original speed. Editorial inserts add 169 seconds. Times below are rounded to the nearest second.
 
-00:00  Review question, inputs and evidence limits
-00:11  Blockscout token details and one decimal place
+00:00  Scope and limits
+00:11  Blockscout token details and unit size
 00:21  Historical consent, gas failure and replay
-00:33  Blockscout issue, three distributions and burn
-00:45  Blockscout holder balances and total supply
-00:57  Rebuild the four balances from Sepolia events
-01:09  Explain part-credit and missing service acceptance
-01:19  Read the two alternative records
-01:35  Codex decision excerpt and related tool calls
-01:52  Refer K1-62 for missing clearance
-02:03  Prepare an unsigned proposal for K1-47
-02:16  Rebuild 800 raw units, then test an addition of 80
-02:29  Simulate approval and test local safeguards
-02:44  Reconcile local receipts and balances
-02:56  Codex reconciliation excerpt
-03:09  G8 input committed before review
-03:23  Codex decision and hold command excerpt
-03:37  Audit results and the student’s subsequent decision
-03:49  Compare early and late refunds
-04:04  Add the ledger premium and test a single late failure
-04:22  Observe two approvals competing for 20 hours
-04:31  Consider the UK service exclusion
-04:42  Compare public issuance and the G7 local branch
-04:51  End
+00:33  EIP-7702 and the outer wallet route
+00:45  Issue, three distributions and burn
+00:57  Four positive balances
+01:09  Rebuild the register and inspect the part-credit
+01:31  Two G7 orders
+01:47  Recorded decision excerpt
+02:04  Refer one order and propose the other
+02:28  Decode 800 versus 80
+02:41  Simulated approval and rejections
+02:56  Verify local state and receipts
+03:08  G7 reconciliation excerpt
+03:21  G8 advisory hold and subsequent student review
+03:33  G9 simulated dates and unsigned proposal
+03:45  Separate G9 mock review and local holder booking
+03:57  Early and late refunds
+04:12  Net margin and tariff sensitivities
+04:28  Local variant and capacity reservation
+04:44  Compare public and local outcomes
+04:56  End
 
 Provenance
 The console ran in an isolated offline Chromium-based browser from 15:29:24.574 to 15:31:31.575 UTC. Browser automation displayed each command and its stdout as it ran, sampled the viewport twice a second and sent the frames to FFmpeg. Captions and layout were prepared in advance. The command bar shortens two reasons printed in full below it. Rapid commands can finish between frames. The console clock and screen-log.json refer to the original capture. The source recording is preserved in commit 2d8960dfa931e69c25f13cf939a578d560924495 as Walkthrough.mp4, SHA-256 054e3e5519cd58095e4b9bb4247385a3a986284665a589177ba1a3e341e022b9.
@@ -38,7 +36,7 @@ https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be8
 
 The two G7 Codex excerpts reproduce English passages from the saved session.json messages. Related command times refer to the console log. The message layout, unit guide and closing comparison were added during editing. The film contains no original chat interface or wallet signing footage.
 
-The G8 segment is an edited excerpt from evidence/g8.json. The pre-decision commit contains the generator, input and mandate. The film abbreviates the reason in the hold command. The JSON preserves the complete argument. The student review is paraphrased in English. The two cost scenarios come from stress.cjs and economics.cjs. The separate queue test is recorded in priority.json. The UK activity discussion draws on report references 13 to 15.
+The G8 summary paraphrases evidence/g8.json. The G9 panels condense evidence/g9/commands.jsonl and receipt.json. The two complete reasons are preserved in their respective logs. G8 had a student review after advice. G9 had no human consent and used a separate test fixture. The delegation display is an editorial summary of lab/wallet.cjs and approval.cjs. The tariff and variant panels are summaries of economics.cjs and lab/reservations.cjs. The console cost panel excludes the GBP 30 ledger cost. The tariff panel includes it.
 
 G7 interpretation
 This was a worked exercise using two deliberately contrasting records. The same assistant helped construct and test the examples and then acted as analyst. No claim of blinding, a measured accuracy rate or model independence is made. The pair has a frozen 15 December simulated clock. The capture on 16 December is a separate event. The model supplied the tool choices and referral reasons. The numerical checks do not interpret the notes. The exercise uses an independently checked field set in a simulated register, not an independent human or authenticated external source. No private wallet was used. No new public action occurred.

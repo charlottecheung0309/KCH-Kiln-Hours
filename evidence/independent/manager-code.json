@@ -1,0 +1,78 @@
+{
+  "endpoint": "https://ethereum-sepolia-rpc.publicnode.com",
+  "capturedUTC": "2026-12-17T09:59:06Z",
+  "queries": [
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_getCode",
+      "params": [
+        "0x39cC547E98fC5542449960961DA6b9bb27C34085",
+        "0xbc6353"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "eth_getCode",
+      "params": [
+        "0x39cC547E98fC5542449960961DA6b9bb27C34085",
+        "0xbc6354"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "eth_getCode",
+      "params": [
+        "0x39cC547E98fC5542449960961DA6b9bb27C34085",
+        "0xbc6383"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "eth_getCode",
+      "params": [
+        "0x39cC547E98fC5542449960961DA6b9bb27C34085",
+        "0xbc63b3"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "eth_getCode",
+      "params": [
+        "0x39cC547E98fC5542449960961DA6b9bb27C34085",
+        "0xbc7016"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": "0x"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": "0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": "0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": "0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": "0xef010063c0c19a282a1b52b07dd5a65b58948a07dae32b"
+    }
+  ]
+}

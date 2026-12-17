@@ -41,3 +41,24 @@ console.log('Ten delivered, after ledger:  GBP '+(profit(10,ledger)/100).toFixed
 console.log('Nine delivered, after ledger: GBP '+(profit(9,ledger)/100).toFixed(2))
 console.log('At 90% delivery, expected saving per buyer: GBP '+(buyerSaving/100).toFixed(2))
 console.log('Expected supplier break-even: '+(sunk+ledger)/100+' / '+saleTotal/100+' = '+(100*required).toFixed(2)+'% (rounded).')
+
+// DESNZ QEP 3.4.2, 2026 Q2. Rates below are hundredths of a penny.
+// Use the report's one-decimal all-sector benchmark. Round energy at pool level.
+const bands=require('./scenario/power.json')
+const margins=bands.rates.map(({label,rate})=>{
+ const profitPence=scenarios.map(({kWh})=>
+   saleTotal-overhead-ledger-cycles*labour-Math.round(kWh*cycles*rate/100))
+ return {label,profitPence}
+})
+A.deepEqual(margins.map(r=>r.profitPence),[[8300,950],[5846,-2731],[-16,-11524]])
+const budget=saleTotal-overhead-ledger-cycles*labour
+const ceiling=budget/(heavy.kWh*cycles)
+const customerLimit=outside-fee
+A.equal(ceiling.toFixed(2),'25.56')
+const minPence=margins.map(r=>Math.ceil((saleTotal-r.profitPence[1])/cycles))
+A.deepEqual(minPence,[9505,9874,10753])
+A.deepEqual(minPence.map(n=>n<=customerLimit),[true,false,false])
+console.log('Ten deliveries, including GBP 30 ledger | 50% and 75% load, GBP')
+margins.forEach(r=>console.log(r.label,r.profitPence.map(n=>(n/100).toFixed(2)).join(' / ')))
+console.log('75% load | tariff ceiling',ceiling.toFixed(2),'p/kWh. Buyer cap GBP',customerLimit/100)
+console.log('Supplier minimum penny prices:',minPence.map(v=>(v/100).toFixed(2)).join(', '))

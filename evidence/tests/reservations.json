@@ -1,0 +1,112 @@
+{
+  "scope": "Local variant only. Ganache 1337. All units are tenths. Negative calls are simulations.",
+  "runtimeInput": "0xb95f0628f404fea67b5ad830c4f1c775809a51ba3fa8ecbc766fbf1695c28504",
+  "checks": [
+    {
+      "name": "same order twice",
+      "expected": "locked",
+      "observed": "locked"
+    },
+    {
+      "name": "8 exceeds 4 free",
+      "expected": "reserved",
+      "observed": "reserved"
+    },
+    {
+      "name": "early release by holder",
+      "expected": "active",
+      "observed": "active"
+    },
+    {
+      "name": "repeat holder booking",
+      "expected": "booking",
+      "observed": "booking"
+    },
+    {
+      "name": "repeat issued order",
+      "expected": "request",
+      "observed": "request"
+    },
+    {
+      "name": "revoked order",
+      "expected": "request",
+      "observed": "request"
+    },
+    {
+      "name": "double release",
+      "expected": "absent",
+      "observed": "absent"
+    },
+    {
+      "name": "past deadline",
+      "expected": "date",
+      "observed": "date"
+    }
+  ],
+  "states": [
+    {
+      "stage": "opening",
+      "balance": 250,
+      "supply": 750,
+      "consumed": 50,
+      "free": 200,
+      "reserved": 0,
+      "available": 200
+    },
+    {
+      "stage": "lock 16",
+      "balance": 250,
+      "supply": 750,
+      "consumed": 50,
+      "free": 200,
+      "reserved": 160,
+      "available": 40
+    },
+    {
+      "stage": "B converts 8 with separate booking register",
+      "balance": 170,
+      "supply": 670,
+      "consumed": 130,
+      "free": 200,
+      "reserved": 160,
+      "available": 40
+    },
+    {
+      "stage": "branch I / issue still succeeds",
+      "balance": 170,
+      "supply": 830,
+      "consumed": 130,
+      "free": 40,
+      "reserved": 0,
+      "available": 40
+    },
+    {
+      "stage": "branch II / cancel 16",
+      "balance": 170,
+      "supply": 670,
+      "consumed": 130,
+      "free": 200,
+      "reserved": 0,
+      "available": 200
+    },
+    {
+      "stage": "issue 8 while 12 reserved",
+      "balance": 170,
+      "supply": 750,
+      "consumed": 130,
+      "free": 120,
+      "reserved": 120,
+      "available": 0
+    },
+    {
+      "stage": "holder clears expired 12",
+      "balance": 170,
+      "supply": 750,
+      "consumed": 130,
+      "free": 120,
+      "reserved": 0,
+      "available": 120
+    }
+  ],
+  "separateIssue": "0x8b3b14b68783d7e633f679f584e8e8e253a6987a767223ae0e7e672e741ceb7c"
+}

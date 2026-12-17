@@ -1,7 +1,7 @@
-Final local suite, 16 December 2026. Node 24.22.3 and npm 11.6.2 on macOS arm64. Exit 0. Only the working path was replaced. Verify in a disposable copy with npm ci and npm test.
+Local suite, 17 December 2026. Node 24.22.3, npm 11.6.2, macOS arm64. Exit 0. Project path redacted. Run npm ci and npm test.
 
 > test
-> node build.cjs && node run.cjs propose 800 --extended && node check.cjs && node approval.cjs && node verify.cjs && node ledger.cjs && node booking.cjs && node test-review.cjs && node economics.cjs && node baseline.cjs && node test-pair.cjs && node test-g8.cjs
+> node build.cjs && node run.cjs propose 800 --extended && node check.cjs && node approval.cjs && node verify.cjs && node ledger.cjs && node booking.cjs && node test-review.cjs && node economics.cjs && node baseline.cjs && node test-pair.cjs && node test-g8.cjs && node lab/wallet.cjs && node lab/g9-test.cjs && node lab/reservations.cjs
 
 This version of µWS is not compatible with your Node.js build:
 
@@ -59,9 +59,43 @@ Ten delivered, after ledger:  GBP 9.50
 Nine delivered, after ledger: GBP -86.50
 At 90% delivery, expected saving per buyer: GBP 1.60
 Expected supplier break-even: 950.5 / 960 = 99.01% (rounded).
+Ten deliveries, including GBP 30 ledger | 50% and 75% load, GBP
+Average 83.00 / 9.50
+Small 58.46 / -27.31
+Very small -0.16 / -115.24
+75% load | tariff ceiling 25.56 p/kWh. Buyer cap GBP 98
+Supplier minimum penny prices: 95.05, 98.74, 107.53
 Baseline: 34 Git blobs checked against saved IDs for b964ca612cef18cd0ec00db93dd796439cf70ba8
 Paired review: 9 captured outputs, both decision files and complete local receipts reproduced.
 7 contract rejections + 6 off-chain refusals. A held record could not be overwritten.
 Recorded analyst choices were supplied to replay. No new model decision or public transaction.
 G8 replay matched all three outputs and the recorded hold. Overwrite, changed amount, stale input and altered evidence refused.
 Fixed decision replay only. No new model choice or authorisation.
+EIP-7702 | manager authorisation recovered. No code at 12346195. Delegate persisted at four later samples.
+G9 | No human authorisation. Missing approval blocked. 14 negative checks matched.
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_darwin_arm64_137.node'
+Require stack:
+- <project>/node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- <project>/node_modules/ganache/dist/node/core.js
+- <project>/lab/fixture.cjs
+- <project>/lab/g9-test.cjs
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+G9 | Four archived tool outputs and full Ganache receipt match.
+Local B only | 25 to 17, supply 75 to 67, converted 5 to 13, free 20. Duplicate refused.
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_darwin_arm64_137.node'
+Require stack:
+- <project>/node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- <project>/node_modules/ganache/dist/node/core.js
+- <project>/lab/fixture.cjs
+- <project>/lab/reservations.cjs
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+Local variant | 16 reserved, 8 refused before issue. Separate booking and issue passed.
+Manager cancellation and holder expiry release passed. 8 refusals matched.

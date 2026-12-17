@@ -1,12 +1,12 @@
 # Kiln Cooperative Hours
 
-[Watch the 04:51 demonstration](Walkthrough.mp4) · [Contract and verified source](https://eth-sepolia.blockscout.com/address/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=contract) · [Holder register](https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=holders) · [Recording and evidence guide](evidence/paired/README.txt)
+[Watch the 04:56 demonstration](Walkthrough.mp4) · [Contract and verified source](https://eth-sepolia.blockscout.com/address/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=contract) · [Holder register](https://eth-sepolia.blockscout.com/token/0xc7F9aACDD2bcA7fDF4bDCb601016B69207be87D1?tab=holders) · [Recording and evidence guide](evidence/paired/README.txt)
 
 One KCH represents one simulated kiln hour, or ten raw units. The Sepolia transactions are real testnet transactions. The studio, payments and service obligations are illustrative.
 
 ## Assessment guide
 
-The report is submitted separately. Appendix A and the submission ZIP comment identify the fixed GitHub commit. The submitted ZIP contains the same 105 files. Start in the extracted KCH folder. To view the film on GitHub, open [Walkthrough.mp4](Walkthrough.mp4) and select **Download raw file** if a preview is unavailable. No account, wallet or AI subscription is needed to review the evidence.
+The report is submitted separately. Appendix A and the submission ZIP comment identify the fixed GitHub commit. The submitted ZIP contains the same 120 files. Start in the extracted KCH folder. To view the film on GitHub, open [Walkthrough.mp4](Walkthrough.mp4) and select **Download raw file** if a preview is unavailable. No account, wallet or AI subscription is needed to review the evidence.
 
 | Check | Start here | What to verify |
 |---|---|---|
@@ -16,12 +16,15 @@ The report is submitted separately. Appendix A and the submission ZIP comment id
 | Unlabelled order | [Frozen input and tools](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/bdf33e3c83933f65e59584e552c1017db07830f6) · [G8 review log](evidence/g8.json) · [Replay](test-g8.cjs) | Compare tool selection with the student’s subsequent review of the hold. |
 | Competing approvals | [Queue record](priority.json) · [Local checks](boundary.cjs) | Two consents exceed the available 20 hours. Only one issue can fit. |
 | Financial assumptions | [Economics](economics.cjs) · [Refund timing](stress.cjs) | Compare buyer values and the effect of refund timing on the cooperative. |
+| Wallet route | [Code at five blocks](evidence/independent/manager-code.json) · [Authorisation check](lab/wallet.cjs) | Look through the outer transaction and distinguish a manager account from proof of human review. |
+| G9 booking | [Mandate](lab/mandate.md) · [Tool calls](evidence/g9/commands.jsonl) · [Local receipt](evidence/g9/receipt.json) | An unsigned recommendation, an absent human approval and a separate mock B booking. |
+| Reservation redesign | [Local variant](lab/variant.cjs) · [Regression checks](evidence/tests/reservations.json) | Compare the approval point with the original queue. This code is not on Sepolia. |
 
-The silent walkthrough shows the recorded G7 console session, Sepolia explorer views and labelled extracts. Jump to 01:35 for the G7 decision, 02:16 for the unit conversion, 03:09 for G8, 04:04 for the supplier margin and 04:22 for competing approvals. The original wallet signing was not filmed.
+The silent film combines the complete original G7 console recording, explorer views and labelled extracts. See 00:33 for the wallet route, 01:47 for the G7 decision, 03:21 for G8, 03:33 for G9, 04:12 for tariff risk and 04:28 for the reservation test. The original wallet signing was not filmed.
 
 ## Reproduce without a wallet
 
-Use a disposable copy. Node 24.22.3 and npm 11.6.2 were tested on macOS arm64. Installation needs a registry connection or a populated cache. The tests need no network access, wallet, AI credentials or RPC keys.
+Use a disposable copy. Node 24.22.3 and npm 11.6.2 were tested on macOS arm64. Installation needs a registry connection or a populated cache. After installation the tests need no network access, wallet, AI credentials or RPC keys.
 
     npm ci
     npm test
@@ -31,21 +34,52 @@ Use a disposable copy. Node 24.22.3 and npm 11.6.2 were tested on macOS arm64. I
 
 Before installation, check the extracted files with `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux. Ganache may warn that the native bigint or µWS bindings are unavailable. In that case it uses JavaScript. A successful test exits with code zero. The suite compiles Kiln.sol using Solidity 0.8.28 for Shanghai, optimiser off, with OpenZeppelin 5.2.0. It writes artifact.json and regenerates local.json, extended.json and priority.json. The archived inputs remain untouched. [Test output](evidence/tests/npm-test.txt) includes the runtime warnings.
 
-## Reconcile the three supply outcomes
+## Reconcile the separate supply outcomes
 
 | Record | Circulating / converted / free, KCH | Evidence |
 |---|---|---|
 | Sepolia at block 12,349,462 | 75 / 5 / 20 | [Transactions](evidence/independent/transactions.json), ledger.cjs, approval.cjs |
 | Earlier local alternative, 16 more hours | 91 / 5 / 4 | [Boundary results](extended.json), simulated clearance |
 | G7 local alternative, 8 more hours | 83 / 5 / 12 | [Two receipts and checks](evidence/paired/result.json), simulated consent |
+| G9 local booking by B | 67 / 13 / 20 | [Mock receipt](evidence/g9/receipt.json), no human approval or actual firing |
 
-Both local branches start from the same post-burn allocation. They cannot be added together. All current Sepolia claims in the report refer to the stated historical blocks.
+All three booking and issue alternatives start from the same post-burn allocation. They cannot be added together. All current Sepolia claims in the report refer to the stated historical blocks.
 
 1. Watch the walkthrough or open [the viewer](review-console.html) locally in a browser and choose **Open JSON**. Select [the paired log](evidence/paired/log.json). Previous and Next display the saved records without a network call. This viewer is a replay.
 2. Compare the [mandate](pair-mandate.md), [two orders](scenario/pair.json), [selected assistant messages and commands](evidence/paired/session.json), [referral](evidence/paired/K1-62.json) and [unsigned proposal](evidence/paired/K1-47.json). The message in the delivery note has no authority. The tool does not decide what the signature covers.
 3. Inspect local-policy.cjs and [the mock registrar entry](scenario/release.json). This additional off-chain check is in the test harness only. It does not bind a wallet acting directly on Sepolia. The in-memory Ganache manager and relay use different accounts. The test manager simulates approval. The actual historical manager confirmed the Sepolia transactions separately.
 4. Run `node test-pair.cjs` after the build to repeat just this review. It replays nine fixed choices in a fresh directory and compares the outputs, recommendations and full local receipt record. It checks seven on-contract rejections, six local policy refusals and a refused attempt to overwrite the hold. It does not call an AI model. The first six tests and twelve boundary checks are covered by npm test as well.
 5. Run `node economics.cjs` for buyer surplus, pooling and the £30 ledger sensitivity. Run `node stress.cjs` for early and late refunds before that premium. All calculations use pence. The £2 buyer fee goes to a third party.
+
+## New checks in this revision
+
+The commands below run from the KCH root after npm test. The original Kiln.sol remains the sole Sepolia implementation. None of these commands asks a wallet to sign.
+
+### Member booking G9
+
+[Input, generator and advisory tools at the pre-read commit](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/d057aa1836da12517a14eab3d95968db4367a506) were fixed at 21:32:52 UTC on 16 December. The random generator constructs one eligible and two ineligible dates, then shuffles them. The eligibility pattern and alternatives were designed by the reviewing assistant. It is a controlled example, not an independent accuracy test.
+
+Compare [the three notes](scenario/g9.json), [the original decision](evidence/g9/decision.json) and the logged commands. The recording tool captures the Node argument vector, start time, exit status and stdout of each successful advisory command. The proposal was audited on 16 December. The student chose no human review for G9. The recommendation remained unsigned. A separate Ganache test on 17 December supplied a fixed mock review after the decision. This simulation was followed by a recorded reconciliation. The commands file covers the analyst only. The first test harness attempt stopped before booking on a checksum-case assertion. Normalising the local holder address fixed that comparison.
+
+    node lab/g9-test.cjs
+
+This replays the four saved choices and their UTC times in isolation, checks 14 negative gate cases and repeats the full member booking on the original bytecode. A simulated review is a test input the assistant can write, never a substitute for authenticated approval. The new holder signature belongs to an ephemeral in-memory account. An unchanged booking cannot execute twice. The trial never reserves a physical date. The advisory clock checks the 24-hour window against the dated draw. Chain time for the isolated replica is based on schedule.json to preserve the earlier baseline. No live model, current chain access or original wallet is needed for replay.
+
+### Approval capacity and identifiers
+
+    node lab/variant.cjs
+    node lab/reservations.cjs
+
+The first prints the exact alternate Solidity generated by a checked patch. The second compiles it for the same Shanghai settings and runs two in-memory branches from a common snapshot. A lock consumes unreserved capacity when approved. In one branch the unchanged issue survives a member booking using the same label. In the other, cancelling the lock frees capacity and invalidates the request. Expired reservations need an explicit release call. Booking uniqueness is per holder. The register still needs to arbitrate the physical slot across holders. The test output includes the creation bytecode hash, state rows and eight expected/observed refusals. Read all balances and locks in raw tenths. Do not add these counterfactuals to Sepolia.
+
+### Wallet and tariffs
+
+    node lab/wallet.cjs
+    node economics.cjs
+
+The first checks five dated eth_getCode responses, recovers the type 4 authorisation and distinguishes subsequent type 2 calls. The manager was delegated at the failed block. The outer destination and the delegated implementation differ. See [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702) and run node approval.cjs for the inner arguments. The student reports confirming all eight wallet actions. The archive cannot identify the person.
+
+For tariff calculations, [the rate file](scenario/power.json) records the [DESNZ workbook](https://www.gov.uk/government/statistical-data-sets/gas-and-electricity-prices-in-the-non-domestic-sector) URL, SHA-256, cells and source precision. Q2 2026 prices include CCL, exclude VAT and are expressed in pence per kWh. The rate field uses hundredths of a penny. Keep the old benchmark at 24.5p and round each band to two decimals. Aggregate electricity across ten cycles before rounding to pence. Round the per-cycle break-even price upwards to a whole penny. Small and very small bands are sensitivities. The model assumes zero discounting and no VAT effects. Profit excludes taxes and any costs beyond the explicit budgets.
 
 ## G8 decision and supervisor review
 
@@ -114,7 +148,7 @@ Approval, issue and book used a delegated wallet path. approval.cjs decodes the 
 
 [Original source baseline b964ca612cef18cd0ec00db93dd796439cf70ba8](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/b964ca612cef18cd0ec00db93dd796439cf70ba8). The [baseline manifest](evidence/baseline/manifest.json) maps 34 compared GitHub paths to their original contents in this ZIP. The two original Solidity paths share Kiln.sol. The earlier analyst instruction is stored once under evidence/issuance/original-instruction.md. Other superseded files are stored as text. node baseline.cjs compares the Git blob hashes offline. It does not authenticate GitHub or the manifest itself.
 
-The [previous submission](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/f045380f3e9722b4b4bffe73b77327f115f3d4c6) preserves earlier test logs and the separate copies of identical files. The current recording guide identifies the console source and added material. The deployed Solidity and dependency versions remain unchanged.
+The [earlier snapshot](https://github.com/charlottecheung0309/KCH-Kiln-Hours/tree/f045380f3e9722b4b4bffe73b77327f115f3d4c6) preserves earlier test logs and the separate copies of identical files. The current recording guide identifies the console source and added material. The deployed Solidity and dependency versions remain unchanged.
 
 The optional deployment process is documented for reproducibility only. No public deployment is required for the replay. For a separate test deployment, compile Kiln.sol in Remix with the stated settings, select Kiln and deploy with zero value on Sepolia using a fresh test wallet. Record the address, creation hash and manager. For a distinct paid fixture, update the order and explorer metadata in an isolated review folder, check the ABI and read the new state. The manager independently checks the exact arguments, evidence and available capacity, confirms approveIssue, compares the Approved digest, then authorises issue with identical arguments within 24 hours. Transfers use raw units. Reconcile a separately confirmed service request with its Booked and Transfer events. The supplied analyst and verifier are pinned to this historical case. Never reuse its approval, request or test credentials.
 
